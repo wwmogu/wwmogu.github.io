@@ -92,7 +92,7 @@
       loadingNote: 'Loading note…',
       loadNoteError: 'Failed to load this note.',
       colophonLeft: 'build for fun, live for joy',
-      colophonRight: 'Jialidun Lab · wwmogu.com',
+      colophonRight: 'Jialidun Lab',
       copied: 'Copied',
       noPrev: '← First',
       noNext: 'Last →',
@@ -112,7 +112,7 @@
       loadingNote: '正在读取…',
       loadNoteError: '读取笔记内容失败。',
       colophonLeft: 'build for fun, live for joy',
-      colophonRight: 'Jialidun Lab · wwmogu.com',
+      colophonRight: 'Jialidun Lab',
       copied: '已复制链接',
       noPrev: '← 已是首篇',
       noNext: '已是最末 →',
@@ -204,6 +204,26 @@
   const sheetPrevBtn = document.getElementById('sheet-prev-btn');
   const sheetNextBtn = document.getElementById('sheet-next-btn');
 
+  function getSiteHostLabel() {
+    const host = (window.location && window.location.host) || '';
+    if (
+      host &&
+      (window.location.protocol === 'https:' || window.location.protocol === 'http:') &&
+      /^[A-Za-z0-9.:-]+$/.test(host)
+    ) {
+      return host.replace(/^www\./i, '');
+    }
+    return 'wwmogu.github.io';
+  }
+
+  function buildNotePermalink(hash) {
+    if (window.location && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+      const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+      return `${window.location.origin}${cleanPath}${hash}`;
+    }
+    return `https://wwmogu.github.io/${hash}`;
+  }
+
   function resetSheetScroll() {
     if (sheetBody) sheetBody.scrollTop = 0;
   }
@@ -246,7 +266,7 @@
       trimmed.startsWith('https://') ||
       trimmed.startsWith('http://') ||
       trimmed.startsWith('mailto:') ||
-      trimmed.startsWith('/') ||
+      (trimmed.startsWith('/') && !trimmed.startsWith('//')) ||
       trimmed.startsWith('#')
     );
   }
@@ -768,7 +788,7 @@
 
           <footer class="colophon-footer morph-lock">
             <span>${t.colophonLeft}</span>
-            <span>${t.colophonRight}</span>
+            <span>${escapeHtml(`${t.colophonRight} · ${getSiteHostLabel()}`)}</span>
           </footer>
         </div>
       </div>
@@ -925,10 +945,13 @@
   }
 
   async function ensureNoteLoaded(note) {
+    if (!note || typeof note.file !== 'string' || !/^[A-Za-z0-9._-]+\.md$/.test(note.file) || note.file.includes('..')) {
+      throw new Error('Invalid note path');
+    }
     if (noteCache.has(note.file)) {
       return noteCache.get(note.file);
     }
-    const resp = await fetch(`notes/${note.file}`);
+    const resp = await fetch(`notes/${encodeURIComponent(note.file)}`);
     if (!resp.ok) {
       throw new Error(`HTTP ${resp.status}`);
     }
@@ -960,7 +983,7 @@
     document.body.style.overflow = 'hidden';
 
     sheetDate.textContent = note.date || '';
-    sheetPermalinkBtn.textContent = `wwmogu.com/#note/${note.id}`;
+    sheetPermalinkBtn.textContent = `${getSiteHostLabel()}/#note/${note.id}`;
     sheetPermalinkBtn.dataset.hash = `#note/${note.id}`;
     sheetTitle.textContent = getTitle(note);
 
@@ -1041,14 +1064,15 @@
   });
 
   sheetPermalinkBtn.addEventListener('click', () => {
-    const url = `https://wwmogu.com/${sheetPermalinkBtn.dataset.hash}`;
+    const hash = sheetPermalinkBtn.dataset.hash || (state.activeNoteId ? `#note/${state.activeNoteId}` : '');
+    const url = buildNotePermalink(hash);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
     sheetPermalinkBtn.textContent = UI[state.lang].copied;
     setTimeout(() => {
       if (state.activeNoteId) {
-        sheetPermalinkBtn.textContent = `wwmogu.com/#note/${state.activeNoteId}`;
+        sheetPermalinkBtn.textContent = `${getSiteHostLabel()}/#note/${state.activeNoteId}`;
       }
     }, 1200);
   });
@@ -1135,6 +1159,19 @@
       } else {
         syncFilterOverflow();
         lockMorphHeights();
+      }
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash && window.location.hash.startsWith('#note/')) {
+        const slug = window.location.hash.slice(6);
+        if (state.notes.some((n) => n.id === slug) && state.activeNoteId !== slug) {
+          state.activeNoteId = slug;
+          renderSheet(true);
+        }
+      } else if (state.activeNoteId) {
+        state.activeNoteId = null;
+        renderSheet();
       }
     });
   }

@@ -66,10 +66,3 @@ python3 scripts/build_pixel_font.py --upstream-font /path/to/fusion-pixel-12px-p
 ```
 
 (Requires `fonttools` and `brotli`.)
-
-## Connecting `wwmogu.com`
-
-1. At your DNS provider, point `wwmogu.com` to GitHub Pages:
-   - Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - Or `www` `CNAME` record: `wwmogu.github.io`
-2. Once DNS resolves, create a `CNAME` file in the repo root containing `wwmogu.com` and enable **Enforce HTTPS** in **Settings → Pages**.
