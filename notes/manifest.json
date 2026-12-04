@@ -2,15 +2,17 @@
   {
     "id": "human-to-ironman",
     "date": "2026.12",
+    "tag": "ai",
     "file": "2026-12-from-hardware-to-ai-slop.md",
     "title": {
-      "en": "From Hardware Modeling to AI Slop: What Humans Do Now",
-      "zh": "从底层建模到 AI Slop：写代码便宜之后，人在做什么"
+      "en": "From Hand-Crafted C++ to AI Slop: What Humans Still Own",
+      "zh": "从「古法手搓 C++」到 AI Slop：写代码变便宜之后，人在管什么"
     }
   },
   {
     "id": "zero-telemetry",
     "date": "2026.12",
+    "tag": "ai",
     "file": "2026-12-burndot-zero-telemetry.md",
     "title": {
       "en": "Zero Telemetry & Free Shrimp Fried Rice: Building BurnDot",
@@ -18,12 +20,133 @@
     }
   },
   {
-    "id": "s2arm-vulkan-weeks",
+    "id": "s2arm-notes",
     "date": "2026.11",
-    "file": "2026-11-s2arm-vulkan-weeks.md",
+    "tag": "ai",
+    "file": "2026-11-s2arm-notes.md",
     "title": {
-      "en": "Weeks Inside S2Arm's Android Vulkan Pipeline",
-      "zh": "给 S2Arm 补安卓 Vulkan 管线的那几周"
+      "en": "S2Arm: Testing GPUs Without the Phone, 137 PRs & Cutting Trailers",
+      "zh": "S2Arm 记事：无真机测图形兼容、137 个 PR 的代理协作与做宣传片"
+    }
+  },
+  {
+    "id": "ai-era-workbench",
+    "date": "2026.10",
+    "tag": "tools",
+    "file": "2026-10-ai-era-workbench.md",
+    "title": {
+      "en": "My AI-Era Workbench: Herdr, Orca, Suno & Toonflow",
+      "zh": "AI 时代的案头新玩具：Herdr、Orca、Suno 与 Toonflow"
+    }
+  },
+  {
+    "id": "game-shelf-log",
+    "date": "2026.09",
+    "tag": "games",
+    "file": "2026-09-game-shelf-log.md",
+    "title": {
+      "en": "What I Play Between Builds: 12 Favorites Across Roguelites, Shooters & Idle Corners",
+      "zh": "不写代码时玩什么：从旷野之息、CS2 到小丑牌与 BALL x PIT"
+    }
+  },
+  {
+    "id": "classic-cli-craft",
+    "date": "2026.08",
+    "tag": "tools",
+    "file": "2026-08-classic-cli-craft.md",
+    "title": {
+      "en": "Old-School CLI Craft That Still Pays Rent: Git, Vim & Unix Blades",
+      "zh": "AI 时代依然好使的古法手艺：Git、Vim 与命令行利器"
+    }
+  },
+  {
+    "id": "cpp-with-ai-agents",
+    "date": "2026.02",
+    "tag": "cpp",
+    "file": "2026-02-cpp-with-ai-agents.md",
+    "title": {
+      "en": "Writing Modern C++ with AI Agents: Types & Sanitizers as Guardrails",
+      "zh": "用 AI 代理写 Modern C++：把类型系统与 Sanitizer 当成护栏"
+    }
+  },
+  {
+    "id": "automotive-mcu-vecu",
+    "date": "2025.11",
+    "tag": "eda",
+    "file": "2025-11-automotive-mcu-and-vecu.md",
+    "title": {
+      "en": "Automotive MCUs & Virtual ECUs: Lockstep, ISO 26262 & vECU Levels",
+      "zh": "车规 MCU 与虚拟 ECU：锁步核、ISO 26262 与 vECU 分级"
+    }
+  },
+  {
+    "id": "hardware-virtualization-101",
+    "date": "2025.10",
+    "tag": "eda",
+    "file": "2025-10-hardware-virtualization-101.md",
+    "title": {
+      "en": "Hardware Virtualization 101: QEMU, SystemC TLM-2.0 & Hybrid Emulation",
+      "zh": "硬件虚拟化入门：从 QEMU、SystemC TLM-2.0 到混合仿真"
+    }
+  },
+  {
+    "id": "entering-eda-guide",
+    "date": "2025.09",
+    "tag": "eda",
+    "file": "2025-09-entering-eda-guide.md",
+    "title": {
+      "en": "Breaking Into EDA (and Surviving Year One) as a Software Engineer",
+      "zh": "给想进与刚进 EDA 的软件工程师：行业版图与第一年指南"
+    }
+  },
+  {
+    "id": "mcu-for-cs-grads",
+    "date": "2025.08",
+    "tag": "eda",
+    "file": "2025-08-mcu-for-cs-grads.md",
+    "title": {
+      "en": "MCU Crash Course for CS Grads: Memory Maps, MMIO, W1C & Interrupts",
+      "zh": "给 CS 背景补一课 MCU：内存映射、MMIO、W1C 与中断"
+    }
+  },
+  {
+    "id": "cpp-standards-98-to-23",
+    "date": "2025.06",
+    "tag": "cpp",
+    "file": "2025-06-cpp-standards-evolution.md",
+    "title": {
+      "en": "From C++98 to C++23: How Standard C++ Rewrote Its Own Idioms",
+      "zh": "从 C++98 到 C++23：标准 C++ 怎样一步步改写日常写法"
+    }
+  },
+  {
+    "id": "cpp-oop-vtable",
+    "date": "2025.05",
+    "tag": "cpp",
+    "file": "2025-05-cpp-oop-under-the-hood.md",
+    "title": {
+      "en": "C++ Classes Without the Dogma: Value Semantics, vtables & Rule of Zero",
+      "zh": "放下教条学 C++ 类设计：值语义、虚表布局与零法则"
+    }
+  },
+  {
+    "id": "cpp-pointers-memory",
+    "date": "2025.04",
+    "tag": "cpp",
+    "file": "2025-04-cpp-pointers-and-memory.md",
+    "title": {
+      "en": "C++ Memory, Pointers & Lifetime: Stack, Heap & Ownership",
+      "zh": "把 C++ 内存、指针与生命周期摊开讲：栈、堆与所有权"
+    }
+  },
+  {
+    "id": "getting-started-cpp",
+    "date": "2025.03",
+    "tag": "cpp",
+    "file": "2025-03-getting-started-with-cpp.md",
+    "title": {
+      "en": "Starting C++ the Modern Way: Skip the 1985 C Detour",
+      "zh": "零基础与转语言入门 C++：别先去背 1985 年的 C 习惯"
     }
   }
 ]

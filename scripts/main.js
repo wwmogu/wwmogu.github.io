@@ -50,10 +50,10 @@
       id: 's2arm',
       title: 'S2Arm',
       url: 'https://github.com/jhaizhou-ops/S2Arm',
-      tag: '71 PRs · Vulkan / ARM64',
+      tag: 'Co-dev · 71+ PRs · Vulkan / Video',
       desc: {
-        en: 'Open-source native ARM64 recompilation engine for Switch games. Contributed 71 PRs across the Android Vulkan/NVN GPU backend, gyro & haptics mapping, and Apple Silicon compute pipelines.',
-        zh: '开源 Switch 游戏原生重编译引擎（直接把游戏代码改写为 ARM64 原生运行，而非传统模拟器）。参与了安卓 Vulkan / NVN 图形后端、手机陀螺仪马达映射与 Apple Silicon 计算管线，累计合入 71 个 PR。'
+        en: 'Co-developer on S2Arm (71 public + 66 pre-release PRs via AI agent workflows). Built Android NVN/Vulkan compatibility, 6-tier deviceless GPU CI simulation, touch/gyro/haptics input, Apple Silicon & Windows packaging fixes—plus launch trailers, MV, and tutorials.',
+        zh: 'S2Arm 联合开发者（通过多 AI 代理协作合入公开仓 71 个、早期仓 66 个 PR）。参与安卓 NVN/Vulkan 兼容、无真机六档 GPU 模拟测试、触屏与陀螺仪马达交互、Apple Silicon 与 Windows 出包优化，并制作版本宣传片、MV 与上手教程。'
       }
     },
     {
@@ -66,6 +66,15 @@
         zh: '把 GitHub 贡献日历改造成可玩的打砖块掌机，下方配一把拼出 “build for fun, live for joy” 的 61 键机械键盘 SVG。'
       }
     }
+  ];
+
+  const NOTE_FILTERS = [
+    { id: 'all', en: 'ALL', zh: '全部' },
+    { id: 'ai', en: 'AI SLOP', zh: 'AI SLOP' },
+    { id: 'tools', en: 'TOOLS', zh: '工具' },
+    { id: 'eda', en: 'EDA / MCU', zh: '硬件 / EDA' },
+    { id: 'cpp', en: 'C++', zh: 'C++' },
+    { id: 'games', en: 'GAMES', zh: '游戏' }
   ];
 
   const UI = {
@@ -156,6 +165,7 @@
     theme: resolveInitialTheme(),
     aliasPinned: false,
     bioDecoded: false,
+    noteFilter: 'all',
     selectedSlot: 8,
     notes: [],
     notesLoaded: false,
@@ -375,7 +385,12 @@
     return (slot && slot.url) || 'https://ainative100.pages.dev/';
   }
 
-  function renderNotesMarkup() {
+  function getFilteredNotes() {
+    if (state.noteFilter === 'all') return state.notes;
+    return state.notes.filter((n) => (n.tag || 'ai') === state.noteFilter);
+  }
+
+  function renderNotesMarkup(notesList) {
     const l = state.lang;
     const t = UI[l];
 
@@ -385,11 +400,11 @@
     if (state.notesError) {
       return `<p class="notes-empty">${t.notesError}</p>`;
     }
-    if (state.notes.length === 0) {
+    if (notesList.length === 0) {
       return `<p class="notes-empty">${t.notesEmpty}</p>`;
     }
 
-    return state.notes
+    return notesList
       .map((n) => {
         const titleText = (n.title && (n.title[l] || n.title.en || n.title.zh)) || n.id;
         return `
@@ -469,7 +484,17 @@
     const themeIcon = state.theme === 'dark' ? SVG_SUN : SVG_MOON;
     const themeLabel = state.theme === 'dark' ? t.toLight : t.toDark;
     const worksCount = String(1 + WORKS.length).padStart(2, '0');
-    const notesCount = String(state.notes.length).padStart(2, '0');
+    const filteredNotes = getFilteredNotes();
+    const notesCount = String(filteredNotes.length).padStart(2, '0');
+
+    const filterMarkup = NOTE_FILTERS.map((f) => {
+      const count = f.id === 'all'
+        ? state.notes.length
+        : state.notes.filter((n) => (n.tag || 'ai') === f.id).length;
+      const countStr = String(count).padStart(2, '0');
+      const isActive = state.noteFilter === f.id;
+      return `<button type="button" class="note-filter-btn${isActive ? ' is-active' : ''}" data-note-filter="${f.id}" aria-pressed="${isActive ? 'true' : 'false'}">${escapeHtml(f[l])} · ${countStr}</button>`;
+    }).join('');
 
     pageRoot.innerHTML = `
       <div class="workspace-grid">
@@ -559,8 +584,12 @@
               <span class="ledger-meta">${notesCount}</span>
             </div>
 
+            <div class="notes-filter-bar" role="group" aria-label="${l === 'zh' ? '笔记分类筛选' : 'Filter notes'}">
+              ${filterMarkup}
+            </div>
+
             <div class="focus-list notes-ledger" id="notes-list">
-              ${renderNotesMarkup()}
+              ${renderNotesMarkup(filteredNotes)}
             </div>
           </section>
 
@@ -668,6 +697,13 @@
         updateSlotDisplay(next);
       });
     }
+
+    pageRoot.querySelectorAll('[data-note-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.noteFilter = btn.dataset.noteFilter || 'all';
+        renderPage();
+      });
+    });
 
     pageRoot.querySelectorAll('[data-note-id]').forEach((btn) => {
       btn.addEventListener('click', () => openSheet(btn.dataset.noteId));

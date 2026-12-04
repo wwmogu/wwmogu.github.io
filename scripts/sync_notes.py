@@ -69,6 +69,7 @@ def build_manifest() -> list[dict]:
 
         slug = meta.get("slug") or derive_slug(path.stem)
         date = meta.get("date") or derive_date(path.stem)
+        tag = (meta.get("tag") or "ai").strip().lower()
         title_en = meta.get("title") or derive_title(body, slug)
         title_zh = meta.get("title_zh") or title_en
 
@@ -76,6 +77,7 @@ def build_manifest() -> list[dict]:
             {
                 "id": slug,
                 "date": date,
+                "tag": tag,
                 "file": path.name,
                 "title": {
                     "en": title_en,

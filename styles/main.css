@@ -867,7 +867,46 @@ html[data-theme="dark"] .paper-shell,
   color: var(--stone);
 }
 
-/* Framed 1-Bit Notes Directory Ledger */
+/* Framed 1-Bit Notes Filter Chips & Directory Ledger */
+.notes-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.note-filter-btn {
+  appearance: none;
+  background: var(--paper);
+  color: var(--stone);
+  border: 2px solid var(--line-strong);
+  box-shadow: 2px 2px 0 var(--shadow-px);
+  padding: 4px 9px;
+  font-family: var(--font-pixel);
+  font-synthesis: none;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 90ms steps(2), border-color 90ms steps(2), background-color 90ms steps(2), transform 60ms steps(2), box-shadow 60ms steps(2);
+}
+
+.note-filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--wash);
+}
+
+.note-filter-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.note-filter-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
 .notes-ledger {
   border: 2px solid var(--line-strong);
   background: var(--paper);

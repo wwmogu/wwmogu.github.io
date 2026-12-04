@@ -24,18 +24,20 @@ Example single-language note (`notes/2026-12-example.md`):
 ---
 slug: example-note
 date: 2026.12
+tag: ai
 title: Example Note
 ---
 
 Write standard Markdown here (`##` headings, lists, blockquotes, fenced code blocks, links).
 ```
 
-To provide separate English and Chinese versions in the same file, add an optional `title_zh` in frontmatter and split the body with a standalone `---zh---` line:
+To provide separate English and Chinese versions in the same file, add an optional `title_zh` (and optional `tag`: `ai`, `tools`, `eda`, `cpp`, or `games`) in frontmatter and split the body with a standalone `---zh---` line:
 
 ```markdown
 ---
 slug: example-note
 date: 2026.12
+tag: ai
 title: English Title
 title_zh: 中文标题
 ---

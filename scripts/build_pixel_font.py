@@ -151,10 +151,6 @@ def collect_active_unicodes() -> set[int]:
         path = REPO_ROOT / rel
         if path.exists():
             texts.append(path.read_text(encoding="utf-8"))
-    notes_dir = REPO_ROOT / "notes"
-    if notes_dir.exists():
-        for md in sorted(notes_dir.glob("*.md")):
-            texts.append(md.read_text(encoding="utf-8"))
 
     cps = {ord(ch) for ch in "".join(texts) if ch not in "\r\n\t"}
     cps.update(range(0x0020, 0x007F))

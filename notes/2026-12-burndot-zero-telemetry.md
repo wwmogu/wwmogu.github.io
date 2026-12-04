@@ -1,6 +1,7 @@
 ---
 slug: zero-telemetry
 date: 2026.12
+tag: ai
 title: Zero Telemetry & Free Shrimp Fried Rice: Building BurnDot
 title_zh: 零遥测与零元虾仁蛋炒饭：做 BurnDot 的经过
 ---
