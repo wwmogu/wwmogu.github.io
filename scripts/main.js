@@ -473,91 +473,104 @@
     const notesCount = String(state.notes.length).padStart(2, '0');
 
     pageRoot.innerHTML = `
-      <header class="site-header">
-        <div class="${identityCls}" id="identity-reveal">
-          <h1 class="site-name">
-            <button type="button" class="name-trigger" id="name-trigger" aria-expanded="${state.aliasPinned ? 'true' : 'false'}">
-              <span class="name-label">
-                <span>Wang Dong</span><span class="name-sep">/</span><span>王东</span>
-              </span>
-              <span class="mascot-slot" id="mascot-slot">${mascotSvg}</span>
-            </button>
-          </h1>
-          <div class="alias-drawer" id="alias-drawer">
-            <div class="alias-drawer-inner">
-              <p class="alias-copy">
-                Also known as <a href="https://github.com/wwmogu" target="_blank" rel="noopener" class="alias-link">wwmogu</a> on GitHub and <a href="https://x.com/0xDo0wee" target="_blank" rel="noopener" class="alias-link">0xDo0wee</a> on X.
-              </p>
+      <div class="workspace-grid">
+        <aside class="profile-rail" aria-label="Profile">
+          <div class="profile-card">
+            <div class="profile-topbar">
+              <span class="px-winbox" aria-hidden="true"></span>
+              <span class="sheet-pinstripe" aria-hidden="true"></span>
+              <div class="header-controls">
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(themeLabel)}" title="${escapeHtml(themeLabel)}">${themeIcon}</button>
+                <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch language">
+                  <span class="${enActive}">EN</span><span>/</span><span class="${zhActive}">中文</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-body">
+              <div class="${identityCls}" id="identity-reveal">
+                <h1 class="site-name">
+                  <button type="button" class="name-trigger" id="name-trigger" aria-expanded="${state.aliasPinned ? 'true' : 'false'}">
+                    <span class="name-label">
+                      <span>Wang Dong</span><span class="name-sep">/</span><span>王东</span>
+                    </span>
+                    <span class="mascot-slot" id="mascot-slot">${mascotSvg}</span>
+                  </button>
+                </h1>
+                <div class="alias-drawer" id="alias-drawer">
+                  <div class="alias-drawer-inner">
+                    <p class="alias-copy">
+                      Also known as <a href="https://github.com/wwmogu" target="_blank" rel="noopener" class="alias-link">wwmogu</a> on GitHub and <a href="https://x.com/0xDo0wee" target="_blank" rel="noopener" class="alias-link">0xDo0wee</a> on X.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="${bioBoxCls}" id="bio-box">
+                <p class="bio-copy">${escapeHtml(PROFILE.bio[l])}</p>
+                <div class="meta-links-bar">
+                  <span class="coords-label"><span class="px-led" aria-hidden="true"></span>${escapeHtml(PROFILE.coords)}</span>
+                  <nav class="ext-links" aria-label="External links">
+                    ${PROFILE.links.map((lk) => `<a class="ext-link" href="${lk.url}" target="_blank" rel="noopener">${escapeHtml(lk.label)}</a>`).join('')}
+                  </nav>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="header-controls">
-          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(themeLabel)}" title="${escapeHtml(themeLabel)}">${themeIcon}</button>
-          <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch language">
-            <span class="${enActive}">EN</span><span>/</span><span class="${zhActive}">中文</span>
-          </button>
-        </div>
-      </header>
+        </aside>
 
-      <div class="${bioBoxCls}" id="bio-box">
-        <p class="bio-copy">${escapeHtml(PROFILE.bio[l])}</p>
-        <div class="meta-links-bar">
-          <span class="coords-label"><span class="px-led" aria-hidden="true"></span>${escapeHtml(PROFILE.coords)}</span>
-          <nav class="ext-links" aria-label="External links">
-            ${PROFILE.links.map((lk) => `<a class="ext-link" href="${lk.url}" target="_blank" rel="noopener">${escapeHtml(lk.label)}</a>`).join('')}
-          </nav>
+        <div class="content-stream">
+          <section class="section-block" aria-labelledby="work-heading">
+            <div class="ledger-head">
+              <h2 class="ledger-title" id="work-heading">${t.workTitle}</h2>
+              <span class="ledger-dither" aria-hidden="true"></span>
+              <span class="ledger-meta">${t.workMeta}</span>
+            </div>
+
+            <div class="focus-list">
+              <div class="specimen-wrap focus-item morph-lock">
+                <div class="specimen-card px-chip">
+                  <div class="specimen-top">
+                    <a class="specimen-title" href="https://ainative100.pages.dev/" target="_blank" rel="noopener">AI Native 100 ↗</a>
+                    <span class="specimen-counter">10 / 100</span>
+                  </div>
+                  <p class="specimen-desc">${escapeHtml(t.ai100Desc)}</p>
+                  <div class="vernier-bars" id="ai100-bars" role="group" aria-label="AI Native 100 progress bar scale">
+                    ${barsMarkup}
+                  </div>
+                  <div class="slot-bar">
+                    <span class="slot-readout" id="slot-readout">${escapeHtml(formatSlotText(state.selectedSlot))}</span>
+                    <span class="slot-controls">
+                      <button type="button" class="slot-step-btn" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
+                      <button type="button" class="slot-step-btn" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
+                      <a class="slot-open-link" id="slot-open-link" href="${getSlotUrl(state.selectedSlot)}" target="_blank" rel="noopener">${escapeHtml(t.openSlot)}</a>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              ${worksMarkup}
+            </div>
+          </section>
+
+          <section class="section-block" aria-labelledby="notes-heading">
+            <div class="ledger-head">
+              <h2 class="ledger-title" id="notes-heading">${t.notesTitle}</h2>
+              <span class="ledger-dither" aria-hidden="true"></span>
+              <span class="ledger-meta">${notesCount}</span>
+            </div>
+
+            <div class="focus-list notes-ledger" id="notes-list">
+              ${renderNotesMarkup()}
+            </div>
+          </section>
+
+          <footer class="colophon-footer morph-lock">
+            <span>${t.colophonLeft}</span>
+            <span>${t.colophonRight}</span>
+          </footer>
         </div>
       </div>
-
-      <section class="section-block" aria-labelledby="work-heading">
-        <div class="ledger-head">
-          <h2 class="ledger-title" id="work-heading">${t.workTitle}</h2>
-          <span class="ledger-dither" aria-hidden="true"></span>
-          <span class="ledger-meta">${t.workMeta}</span>
-        </div>
-
-        <div class="focus-list">
-          <div class="specimen-wrap focus-item morph-lock">
-            <div class="specimen-card px-chip">
-              <div class="specimen-top">
-                <a class="specimen-title" href="https://ainative100.pages.dev/" target="_blank" rel="noopener">AI Native 100 ↗</a>
-                <span class="specimen-counter">10 / 100</span>
-              </div>
-              <p class="specimen-desc">${escapeHtml(t.ai100Desc)}</p>
-              <div class="vernier-bars" id="ai100-bars" role="group" aria-label="AI Native 100 progress bar scale">
-                ${barsMarkup}
-              </div>
-              <div class="slot-bar">
-                <span class="slot-readout" id="slot-readout">${escapeHtml(formatSlotText(state.selectedSlot))}</span>
-                <span class="slot-controls">
-                  <button type="button" class="slot-step-btn" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
-                  <button type="button" class="slot-step-btn" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
-                  <a class="slot-open-link" id="slot-open-link" href="${getSlotUrl(state.selectedSlot)}" target="_blank" rel="noopener">${escapeHtml(t.openSlot)}</a>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          ${worksMarkup}
-        </div>
-      </section>
-
-      <section class="section-block" aria-labelledby="notes-heading">
-        <div class="ledger-head">
-          <h2 class="ledger-title" id="notes-heading">${t.notesTitle}</h2>
-          <span class="ledger-dither" aria-hidden="true"></span>
-          <span class="ledger-meta">${notesCount}</span>
-        </div>
-
-        <div class="focus-list notes-ledger" id="notes-list">
-          ${renderNotesMarkup()}
-        </div>
-      </section>
-
-      <footer class="colophon-footer morph-lock">
-        <span>${t.colophonLeft}</span>
-        <span>${t.colophonRight}</span>
-      </footer>
     `;
 
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';

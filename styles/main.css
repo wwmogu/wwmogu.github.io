@@ -114,22 +114,75 @@ html[data-theme="dark"] .paper-shell,
   );
 }
 
-/* Centered Single-Column Page */
+/* Responsive Two-Column Grid (Single-Column < 880px, Sticky Sidebar >= 880px) */
 .page-column {
   max-width: 600px;
   margin: 0 auto;
-  padding: clamp(52px, 9vh, 96px) 24px 80px;
+  padding: clamp(36px, 6vh, 64px) 20px 72px;
 }
 
-/* Header Baseline + Framed Pixel Mascot + Crisp Pixel Keys */
-.site-header {
+.workspace-grid {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 18px;
+  flex-direction: column;
+  gap: 36px;
 }
 
+.profile-rail {
+  min-width: 0;
+}
+
+.content-stream {
+  min-width: 0;
+}
+
+.profile-card {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 4px 4px 0 var(--shadow-px);
+}
+
+.profile-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--wash);
+}
+
+.px-winbox {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+
+.profile-body {
+  padding: 16px 16px 14px;
+}
+
+@media (min-width: 880px) {
+  .page-column {
+    max-width: 980px;
+    padding: clamp(52px, 8vh, 88px) 28px 84px;
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 46px);
+    align-items: start;
+  }
+
+  .profile-rail {
+    position: sticky;
+    top: clamp(40px, 7vh, 76px);
+  }
+}
+
+/* Header Identity + Framed Pixel Mascot */
 .identity-reveal {
   min-width: 0;
   flex: 1 1 auto;
@@ -139,7 +192,7 @@ html[data-theme="dark"] .paper-shell,
   margin: 0;
   font-family: var(--font-pixel);
   font-synthesis: none;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.35;
@@ -329,27 +382,25 @@ html[data-theme="dark"] .paper-shell,
   color: var(--ink);
 }
 
-/* 1-Bit Pixel Bio Cartridge */
+/* Integrated Bio Block Inside Sidebar Window */
 .bio-box {
-  border: 2px solid var(--line-strong);
-  background: var(--paper);
-  padding: 16px 18px 14px;
-  margin-bottom: 44px;
-  box-shadow: 4px 4px 0 var(--shadow-px);
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
   cursor: pointer;
-  transition: border-color 120ms steps(2), box-shadow 120ms steps(2);
+  transition: border-color 120ms steps(2);
 }
 
 .bio-box:hover,
 .bio-box:focus-within,
 .bio-box.is-decoded {
-  border-color: var(--ink);
+  border-top-color: var(--ink);
 }
 
 .bio-copy {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.72;
+  font-size: 14px;
+  line-height: 1.75;
   color: var(--ink);
 }
 
@@ -358,11 +409,9 @@ html[data-theme="dark"] .paper-shell,
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
+  gap: 8px 12px;
   padding-top: 12px;
   margin-top: 14px;
-  padding-bottom: 0;
-  margin-bottom: 0;
   border-top: 2px dashed var(--line);
 }
 
@@ -424,7 +473,12 @@ html[data-theme="dark"] .paper-shell,
 
 /* Pixel Section Headers with 1-Bit Dither Fill */
 .section-block {
-  margin-bottom: 50px;
+  margin-top: 0;
+  margin-bottom: 48px;
+}
+
+.section-block:last-of-type {
+  margin-bottom: 40px;
 }
 
 .ledger-head {
@@ -978,6 +1032,8 @@ html[data-theme="dark"] .paper-shell,
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .profile-card:hover .bio-copy,
+  .profile-card:hover .ext-link,
   .bio-box:hover .bio-copy,
   .bio-box:hover .ext-link {
     font-family: var(--font-sans);
@@ -1399,7 +1455,7 @@ html[data-theme="dark"] .paper-shell,
   .sheet-topbar {
     padding: 10px 14px;
   }
-  .sheet-pinstripe {
+  .sheet-topbar .sheet-pinstripe {
     display: none;
   }
   .sheet-body {
