@@ -213,7 +213,7 @@
     ) {
       return host.replace(/^www\./i, '');
     }
-    return 'wwmogu.github.io';
+    return 'wwmogu.com';
   }
 
   function buildNotePermalink(hash) {
@@ -221,7 +221,7 @@
       const cleanPath = window.location.pathname.replace(/\/index\.html$/i, '/');
       return `${window.location.origin}${cleanPath}${hash}`;
     }
-    return `https://wwmogu.github.io/${hash}`;
+    return `https://wwmogu.com/${hash}`;
   }
 
   function resetSheetScroll() {
