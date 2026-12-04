@@ -1,28 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terminal</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="styles/main.css" />
-  </head>
-  <body class="bg-gray-900">
-    <div class="flex justify-center items-center h-screen">
-      <div class="terminal w-full h-full p-4 rounded-lg shadow-lg">
-        <div class="terminal-container">
-          <div class="terminal-content" id="terminal-content">
-            <p>Welcome to the Terminal</p>
-            <p>Type 'help' for available commands.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wang Dong / 王东 · wwmogu</title>
+  <meta name="description" content="Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun." />
+  <meta name="theme-color" content="#FCFCFB" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Wang Dong / 王东 · wwmogu" />
+  <meta property="og:description" content="Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun." />
+  <meta property="og:url" content="https://wwmogu.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@0xDo0wee" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='ui-monospace,monospace' font-size='16' font-weight='600' fill='%23FCFCFB'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <script defer src="scripts/main.js"></script>
+</head>
+<body class="paper-shell">
+  <main class="page-column" id="page-root">
+    <noscript>
+      <header class="site-header">
+        <div class="identity-reveal is-pinned">
+          <h1 class="site-name">Wang Dong / 王东 ⸌ဗိူ⸍</h1>
+          <p class="alias-copy">
+            Also known as <a href="https://github.com/wwmogu" class="alias-link">wwmogu</a> on GitHub and <a href="https://x.com/0xDo0wee" class="alias-link">0xDo0wee</a> on X.
+          </p>
+        </div>
+      </header>
+      <p class="bio-copy">Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun.</p>
+      <div class="meta-links-bar">
+        <span class="coords-label">37°50′S 140°46′E · offline</span>
+        <nav class="ext-links" aria-label="External links">
+          <a class="ext-link" href="https://www.linkedin.com/in/dong-wang-dw">LinkedIn ↗</a>
+        </nav>
+      </div>
+      <section class="section-block">
+        <div class="ledger-head">
+          <h2 class="ledger-title">01 / AI SLOPS</h2>
+          <span class="ledger-meta">On the record</span>
+        </div>
+        <div class="focus-list">
+          <div class="work-row">
+            <div class="work-row-head">
+              <a class="work-primary-link" href="https://ainative100.pages.dev/">AI Native 100 ↗</a>
+              <span class="work-row-tag">10 / 100</span>
+            </div>
+            <p class="work-row-desc">Human to Ironman — The human decides. The suit builds. On the record.</p>
           </div>
-          <div class="terminal-input">
-            <span class="prompt">wwmogu@adelaide:~$</span>
-            <input type="text" id="command-input" class="bg-transparent text-white focus:outline-none" />
+          <div class="work-row">
+            <div class="work-row-head">
+              <a class="work-primary-link" href="https://wwmogu.github.io/BurnDot/">BurnDot ↗</a>
+              <span class="work-row-tag">C++ · Windows / CLI</span>
+            </div>
+            <p class="work-row-desc">Offline Windows floating ball &amp; CLI that reads local agent logs for token and cost stats with zero telemetry (plus Jisu edition).</p>
+          </div>
+          <div class="work-row">
+            <div class="work-row-head">
+              <a class="work-primary-link" href="https://github.com/jhaizhou-ops/S2Arm">S2Arm ↗</a>
+              <span class="work-row-tag">71 PRs · Vulkan / ARM64</span>
+            </div>
+            <p class="work-row-desc">Open-source native ARM64 recompilation engine for Switch games.</p>
+          </div>
+          <div class="work-row">
+            <div class="work-row-head">
+              <a class="work-primary-link" href="https://wwmogu.github.io/wwmogu/">Contribution Breakout ↗</a>
+              <span class="work-row-tag">SVG · Interactive</span>
+            </div>
+            <p class="work-row-desc">GitHub contribution graph turned into a playable brick-breaker handheld.</p>
           </div>
         </div>
+      </section>
+      <p class="notes-empty">Enable JavaScript to read inline notes from notes/*.md.</p>
+    </noscript>
+  </main>
+
+  <!-- Centered Floating Reading Sheet -->
+  <div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-card" id="sheet-card">
+      <div class="sheet-topbar">
+        <span class="sheet-date" id="sheet-date"></span>
+        <div class="sheet-actions">
+          <button type="button" class="sheet-permalink-btn" id="sheet-permalink-btn" title="Copy permalink"></button>
+          <button type="button" class="sheet-close-btn" id="sheet-close-btn" aria-label="Close reading sheet">Esc · ×</button>
+        </div>
       </div>
+      <article class="sheet-body">
+        <h2 class="sheet-title" id="sheet-title"></h2>
+        <div class="sheet-prose" id="sheet-prose"></div>
+      </article>
+      <footer class="sheet-footer" id="sheet-footer">
+        <div class="sheet-nav">
+          <button type="button" class="sheet-nav-btn" id="sheet-prev-btn"></button>
+          <button type="button" class="sheet-nav-btn" id="sheet-next-btn"></button>
+        </div>
+      </footer>
     </div>
-  </body>
-  <script src="scripts/main.js"></script>
+  </div>
+</body>
 </html>
