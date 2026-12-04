@@ -71,7 +71,6 @@
   const UI = {
     en: {
       workTitle: 'AI SLOPS',
-      workMeta: 'On the record',
       ai100Desc: 'Human to Ironman — The human decides. The suit builds. On the record.',
       openSlot: 'Open ↗',
       notesTitle: 'NOTES',
@@ -89,7 +88,6 @@
     },
     zh: {
       workTitle: 'AI SLOPS',
-      workMeta: '2025 — 2026',
       ai100Desc: 'Human to Ironman —— 人做决断，战甲施工，全程留档。',
       openSlot: '打开 ↗',
       notesTitle: '笔记',
@@ -470,6 +468,7 @@
     const mascotSvg = state.aliasPinned ? SVG_MASCOT_AWAKE : SVG_MASCOT_IDLE;
     const themeIcon = state.theme === 'dark' ? SVG_SUN : SVG_MOON;
     const themeLabel = state.theme === 'dark' ? t.toLight : t.toDark;
+    const worksCount = String(1 + WORKS.length).padStart(2, '0');
     const notesCount = String(state.notes.length).padStart(2, '0');
 
     pageRoot.innerHTML = `
@@ -524,7 +523,7 @@
             <div class="ledger-head">
               <h2 class="ledger-title" id="work-heading">${t.workTitle}</h2>
               <span class="ledger-dither" aria-hidden="true"></span>
-              <span class="ledger-meta">${t.workMeta}</span>
+              <span class="ledger-meta">${worksCount}</span>
             </div>
 
             <div class="focus-list">
