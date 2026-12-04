@@ -13,6 +13,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:creator" content="@0xDo0wee" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23111111'/%3E%3Cpath d='M4 4h1v5h1v1h1V6h2v4h1V9h1V4h1v6h-1v1H9V8H7v3H5v-1H4z' fill='%23FCFCFB'/%3E%3C/svg%3E" />
+  <link rel="preload" href="fonts/wwmogu-pixel.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles/main.css" />
   <script>
     (function () {
@@ -47,43 +48,58 @@
           </p>
         </div>
       </header>
-      <p class="bio-copy">Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun.</p>
-      <div class="meta-links-bar">
-        <span class="coords-label">37°50′S 140°46′E · offline</span>
-        <nav class="ext-links" aria-label="External links">
-          <a class="ext-link" href="https://www.linkedin.com/in/dong-wang-dw">LinkedIn ↗</a>
-        </nav>
+      <div class="bio-box">
+        <p class="bio-copy">Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun.</p>
+        <div class="meta-links-bar">
+          <span class="coords-label"><span class="px-led" aria-hidden="true"></span>37°50′S 140°46′E · offline</span>
+          <nav class="ext-links" aria-label="External links">
+            <a class="ext-link" href="https://www.linkedin.com/in/dong-wang-dw">LinkedIn ↗</a>
+          </nav>
+        </div>
       </div>
       <section class="section-block">
         <div class="ledger-head">
           <h2 class="ledger-title">AI SLOPS</h2>
+          <span class="ledger-dither" aria-hidden="true"></span>
           <span class="ledger-meta">On the record</span>
         </div>
         <div class="focus-list">
           <div class="work-row">
             <div class="work-row-head">
-              <a class="work-primary-link" href="https://ainative100.pages.dev/">AI Native 100 ↗</a>
+              <div class="work-row-title-group">
+                <span class="px-cursor" aria-hidden="true">▸</span>
+                <a class="work-primary-link" href="https://ainative100.pages.dev/">AI Native 100 ↗</a>
+              </div>
               <span class="work-row-tag">10 / 100</span>
             </div>
             <p class="work-row-desc">Human to Ironman — The human decides. The suit builds. On the record.</p>
           </div>
           <div class="work-row">
             <div class="work-row-head">
-              <a class="work-primary-link" href="https://wwmogu.github.io/BurnDot/">BurnDot ↗</a>
+              <div class="work-row-title-group">
+                <span class="px-cursor" aria-hidden="true">▸</span>
+                <a class="work-primary-link" href="https://wwmogu.github.io/BurnDot/">BurnDot ↗</a>
+              </div>
               <span class="work-row-tag">C++ · Windows / CLI</span>
             </div>
             <p class="work-row-desc">Offline Windows floating ball &amp; CLI that reads local agent logs for token and cost stats with zero telemetry (plus Jisu edition).</p>
           </div>
           <div class="work-row">
             <div class="work-row-head">
-              <a class="work-primary-link" href="https://github.com/jhaizhou-ops/S2Arm">S2Arm ↗</a>
+              <div class="work-row-title-group">
+                <span class="px-cursor" aria-hidden="true">▸</span>
+                <a class="work-primary-link" href="https://github.com/jhaizhou-ops/S2Arm">S2Arm ↗</a>
+              </div>
               <span class="work-row-tag">71 PRs · Vulkan / ARM64</span>
             </div>
             <p class="work-row-desc">Open-source native ARM64 recompilation engine for Switch games.</p>
           </div>
           <div class="work-row">
             <div class="work-row-head">
-              <a class="work-primary-link" href="https://wwmogu.github.io/wwmogu/">Contribution Breakout ↗</a>
+              <div class="work-row-title-group">
+                <span class="px-cursor" aria-hidden="true">▸</span>
+                <a class="work-primary-link" href="https://wwmogu.github.io/wwmogu/">Contribution Breakout ↗</a>
+              </div>
               <span class="work-row-tag">SVG · Interactive</span>
             </div>
             <p class="work-row-desc">GitHub contribution graph turned into a playable brick-breaker handheld.</p>
@@ -101,8 +117,8 @@
         <span class="sheet-date" id="sheet-date"></span>
         <span class="sheet-pinstripe" aria-hidden="true"></span>
         <div class="sheet-actions">
-          <button type="button" class="sheet-permalink-btn px-chip" id="sheet-permalink-btn" title="Copy permalink"></button>
-          <button type="button" class="sheet-close-btn px-chip" id="sheet-close-btn" aria-label="Close reading sheet"></button>
+          <button type="button" class="sheet-permalink-btn" id="sheet-permalink-btn" title="Copy permalink"></button>
+          <button type="button" class="sheet-close-btn" id="sheet-close-btn" aria-label="Close reading sheet"></button>
         </div>
       </div>
       <article class="sheet-body">

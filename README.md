@@ -47,12 +47,20 @@ English body...
 中文正文...
 ```
 
-## Rebuilding the Pixel Webfont
+## Rebuilding the Pixel Webfonts
 
-`fonts/wwmogu-pixel.woff2` is compiled from BurnDot's MIT `kMedium` (`5×9`) pixel glyphs plus `11×10` pixel glyphs for `王东` and `中文`. To regenerate it:
+The main page renders globally in 1-bit pixel typography and reveals normal sans-serif prose on hover, focus, bio decode click, or when opening a note reading sheet.
+
+Built assets under `fonts/`:
+
+- `fonts/wwmogu-pixel.woff2` (`WwmoguPixelCore`) — dynamic ASCII + active UI/CJK subset of [Fusion Pixel 12px Proportional](https://github.com/TakWolf/fusion-pixel-font) ([SIL OFL 1.1](fonts/OFL.txt))
+- `fonts/wwmogu-pixel-cjk.woff2` (`WwmoguPixelCJK`) — GB2312 + CJK punctuation subset (`unicode-range` lazy-loaded for any newly added Chinese notes)
+- `fonts/wwmogu-pixel-sym.woff2` (`WwmoguPixelSym`) — BurnDot MIT `kMedium` pixel symbol fallbacks (e.g. `‹`, `›`) aligned on the same `1200`-UPM grid
+
+To regenerate all pixel webfonts (after passing or caching `fusion-pixel-12px-proportional-zh_hans.ttf.woff2`):
 
 ```bash
-python3 scripts/build_pixel_font.py
+python3 scripts/build_pixel_font.py --upstream-font /path/to/fusion-pixel-12px-proportional-zh_hans.ttf.woff2
 ```
 
 (Requires `fonttools` and `brotli`.)

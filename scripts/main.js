@@ -157,6 +157,7 @@
     lang: 'en',
     theme: resolveInitialTheme(),
     aliasPinned: false,
+    bioDecoded: false,
     selectedSlot: 8,
     notes: [],
     notesLoaded: false,
@@ -394,14 +395,34 @@
       .map((n) => {
         const titleText = (n.title && (n.title[l] || n.title.en || n.title.zh)) || n.id;
         return `
-          <button type="button" class="note-row-btn focus-item" data-note-id="${escapeHtml(n.id)}">
-            <span class="note-row-title">${escapeHtml(titleText)}</span>
+          <button type="button" class="note-row-btn focus-item morph-lock" data-note-id="${escapeHtml(n.id)}">
+            <span class="note-row-main">
+              <span class="px-cursor" aria-hidden="true">▸</span>
+              <span class="note-row-title">${escapeHtml(titleText)}</span>
+            </span>
             <span class="note-row-leader" aria-hidden="true"></span>
             <span class="note-row-date">${escapeHtml(n.date || '')}</span>
           </button>
         `;
       })
       .join('');
+  }
+
+  function lockMorphHeights() {
+    if (!pageRoot || !pageRoot.querySelectorAll) return;
+    const targets = Array.from(pageRoot.querySelectorAll('.morph-lock'));
+    if (!targets.length) return;
+    targets.forEach((el) => {
+      el.style.minHeight = '';
+    });
+    const pxHeights = targets.map((el) => (el.getBoundingClientRect ? el.getBoundingClientRect().height : 0));
+    pageRoot.classList.add('is-measuring-sans');
+    const sansHeights = targets.map((el) => (el.getBoundingClientRect ? el.getBoundingClientRect().height : 0));
+    pageRoot.classList.remove('is-measuring-sans');
+    targets.forEach((el, idx) => {
+      const h = Math.ceil(Math.max(pxHeights[idx] || 0, sansHeights[idx] || 0));
+      if (h > 0) el.style.minHeight = `${h}px`;
+    });
   }
 
   function renderPage() {
@@ -425,12 +446,13 @@
 
     const worksMarkup = WORKS.map((w) => {
       const secondaryHtml = w.secondary
-        ? `<a class="work-secondary-pill px-chip" href="${w.secondary.url}" target="_blank" rel="noopener">${escapeHtml(w.secondary[l])}</a>`
+        ? `<a class="work-secondary-pill" href="${w.secondary.url}" target="_blank" rel="noopener">${escapeHtml(w.secondary[l])}</a>`
         : '';
       return `
-        <div class="work-row focus-item">
+        <div class="work-row focus-item morph-lock">
           <div class="work-row-head">
             <div class="work-row-title-group">
+              <span class="px-cursor" aria-hidden="true">▸</span>
               <a class="work-primary-link" href="${w.url}" target="_blank" rel="noopener">${escapeHtml(w.title)} ↗</a>
               ${secondaryHtml}
             </div>
@@ -444,6 +466,7 @@
     const enActive = l === 'en' ? 'is-current' : '';
     const zhActive = l === 'zh' ? 'is-current' : '';
     const identityCls = state.aliasPinned ? 'identity-reveal is-pinned' : 'identity-reveal';
+    const bioBoxCls = state.bioDecoded ? 'bio-box morph-lock is-decoded' : 'bio-box morph-lock';
     const mascotSvg = state.aliasPinned ? SVG_MASCOT_AWAKE : SVG_MASCOT_IDLE;
     const themeIcon = state.theme === 'dark' ? SVG_SUN : SVG_MOON;
     const themeLabel = state.theme === 'dark' ? t.toLight : t.toDark;
@@ -469,31 +492,33 @@
           </div>
         </div>
         <div class="header-controls">
-          <button type="button" class="theme-toggle px-chip" id="theme-toggle" aria-label="${escapeHtml(themeLabel)}" title="${escapeHtml(themeLabel)}">${themeIcon}</button>
-          <button type="button" class="lang-switch px-chip" id="lang-switch" aria-label="Switch language">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="${escapeHtml(themeLabel)}" title="${escapeHtml(themeLabel)}">${themeIcon}</button>
+          <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch language">
             <span class="${enActive}">EN</span><span>/</span><span class="${zhActive}">中文</span>
           </button>
         </div>
       </header>
 
-      <p class="bio-copy">${escapeHtml(PROFILE.bio[l])}</p>
-
-      <div class="meta-links-bar">
-        <span class="coords-label">${escapeHtml(PROFILE.coords)}</span>
-        <nav class="ext-links" aria-label="External links">
-          ${PROFILE.links.map((lk) => `<a class="ext-link" href="${lk.url}" target="_blank" rel="noopener">${escapeHtml(lk.label)}</a>`).join('')}
-        </nav>
+      <div class="${bioBoxCls}" id="bio-box">
+        <p class="bio-copy">${escapeHtml(PROFILE.bio[l])}</p>
+        <div class="meta-links-bar">
+          <span class="coords-label"><span class="px-led" aria-hidden="true"></span>${escapeHtml(PROFILE.coords)}</span>
+          <nav class="ext-links" aria-label="External links">
+            ${PROFILE.links.map((lk) => `<a class="ext-link" href="${lk.url}" target="_blank" rel="noopener">${escapeHtml(lk.label)}</a>`).join('')}
+          </nav>
+        </div>
       </div>
 
       <section class="section-block" aria-labelledby="work-heading">
         <div class="ledger-head">
           <h2 class="ledger-title" id="work-heading">${t.workTitle}</h2>
+          <span class="ledger-dither" aria-hidden="true"></span>
           <span class="ledger-meta">${t.workMeta}</span>
         </div>
 
         <div class="focus-list">
-          <div class="specimen-wrap focus-item">
-            <div class="specimen-card">
+          <div class="specimen-wrap focus-item morph-lock">
+            <div class="specimen-card px-chip">
               <div class="specimen-top">
                 <a class="specimen-title" href="https://ainative100.pages.dev/" target="_blank" rel="noopener">AI Native 100 ↗</a>
                 <span class="specimen-counter">10 / 100</span>
@@ -505,8 +530,8 @@
               <div class="slot-bar">
                 <span class="slot-readout" id="slot-readout">${escapeHtml(formatSlotText(state.selectedSlot))}</span>
                 <span class="slot-controls">
-                  <button type="button" class="slot-step-btn px-chip" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
-                  <button type="button" class="slot-step-btn px-chip" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
+                  <button type="button" class="slot-step-btn" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
+                  <button type="button" class="slot-step-btn" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
                   <a class="slot-open-link" id="slot-open-link" href="${getSlotUrl(state.selectedSlot)}" target="_blank" rel="noopener">${escapeHtml(t.openSlot)}</a>
                 </span>
               </div>
@@ -520,15 +545,16 @@
       <section class="section-block" aria-labelledby="notes-heading">
         <div class="ledger-head">
           <h2 class="ledger-title" id="notes-heading">${t.notesTitle}</h2>
+          <span class="ledger-dither" aria-hidden="true"></span>
           <span class="ledger-meta">${notesCount}</span>
         </div>
 
-        <div class="focus-list" id="notes-list">
+        <div class="focus-list notes-ledger" id="notes-list">
           ${renderNotesMarkup()}
         </div>
       </section>
 
-      <footer class="colophon-footer">
+      <footer class="colophon-footer morph-lock">
         <span>${t.colophonLeft}</span>
         <span>${t.colophonRight}</span>
       </footer>
@@ -536,6 +562,7 @@
 
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     bindPageEvents();
+    lockMorphHeights();
   }
 
   function updateSlotDisplay(idx) {
@@ -594,6 +621,15 @@
         identityReveal.classList.toggle('is-pinned', state.aliasPinned);
         nameTrigger.setAttribute('aria-expanded', state.aliasPinned ? 'true' : 'false');
         syncMascot();
+      });
+    }
+
+    const bioBox = document.getElementById('bio-box');
+    if (bioBox) {
+      bioBox.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('a, button')) return;
+        state.bioDecoded = !state.bioDecoded;
+        bioBox.classList.toggle('is-decoded', state.bioDecoded);
       });
     }
 
@@ -798,6 +834,25 @@
         renderSheet();
       }
     }
+  }
+
+  let resizeRaf = null;
+  if (window.addEventListener) {
+    window.addEventListener('resize', () => {
+      if (typeof requestAnimationFrame === 'function') {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = null;
+          lockMorphHeights();
+        });
+      } else {
+        lockMorphHeights();
+      }
+    });
+  }
+
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(lockMorphHeights).catch(() => {});
   }
 
   applyTheme(state.theme);
