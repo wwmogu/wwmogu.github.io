@@ -68,10 +68,14 @@
     }
   ];
 
+  const NOTES_PAGE_SIZE = 5;
+
   const NOTE_FILTERS = [
     { id: 'all', en: 'ALL', zh: '全部' },
     { id: 'ai', en: 'AI SLOP', zh: 'AI SLOP' },
     { id: 'tools', en: 'TOOLS', zh: '工具' },
+    { id: 'video', en: 'VIDEO', zh: '视频' },
+    { id: 'audio', en: 'AUDIO', zh: '声音' },
     { id: 'eda', en: 'EDA / MCU', zh: '硬件 / EDA' },
     { id: 'cpp', en: 'C++', zh: 'C++' },
     { id: 'games', en: 'GAMES', zh: '游戏' }
@@ -93,7 +97,10 @@
       noPrev: '← First',
       noNext: 'Last →',
       toDark: 'Switch to dark mode',
-      toLight: 'Switch to light mode'
+      toLight: 'Switch to light mode',
+      moreCategories: 'MORE',
+      prevPage: '‹ PREV',
+      nextPage: 'NEXT ›'
     },
     zh: {
       workTitle: 'AI SLOPS',
@@ -110,7 +117,10 @@
       noPrev: '← 已是首篇',
       noNext: '已是最末 →',
       toDark: '切换深色模式',
-      toLight: '切换浅色模式'
+      toLight: '切换浅色模式',
+      moreCategories: '更多分类',
+      prevPage: '‹ 上一页',
+      nextPage: '下一页 ›'
     }
   };
 
@@ -141,6 +151,11 @@
     '<path fill="currentColor" d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2zM4 4h1v1H4zM1 5h1v1H1zM5 5h1v1H5zM0 6h1v1H0zM6 6h1v1H6z"/>' +
     '</svg>';
 
+  const SVG_CARET_DOWN =
+    '<svg width="7" height="4" viewBox="0 0 7 4" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M0 0h7v1H0zM1 1h5v1H1zM2 2h3v1H2zM3 3h1v1H3z"/>' +
+    '</svg>';
+
   function getSavedTheme() {
     try {
       const saved = localStorage.getItem('wwmogu-theme');
@@ -166,6 +181,8 @@
     aliasPinned: false,
     bioDecoded: false,
     noteFilter: 'all',
+    notePage: 0,
+    moreFiltersOpen: false,
     selectedSlot: 8,
     notes: [],
     notesLoaded: false,
@@ -438,6 +455,105 @@
     });
   }
 
+  function syncFilterOverflow() {
+    if (!pageRoot) return;
+    const bar = pageRoot.querySelector('.notes-filter-bar');
+    const wrap = document.getElementById('notes-more-wrap');
+    const moreBtn = document.getElementById('notes-more-btn');
+    const moreLabel = document.getElementById('notes-more-label');
+    const menu = document.getElementById('notes-more-menu');
+    if (!bar || !wrap || !moreBtn || !moreLabel || !menu) return;
+
+    const rowBtns = Array.from(bar.children).filter((el) => el.hasAttribute('data-note-filter'));
+    const menuItems = Array.from(menu.querySelectorAll('[data-overflow-for]'));
+    if (!rowBtns.length) return;
+
+    const availWidth = bar.clientWidth;
+    if (!availWidth) return;
+
+    const l = state.lang;
+    const baseLabel = UI[l].moreCategories;
+    const cs = window.getComputedStyle(bar);
+    const gap = parseFloat(cs.columnGap || cs.gap || '8') || 8;
+
+    rowBtns.forEach((btn) => { btn.hidden = false; });
+    wrap.hidden = true;
+
+    const rowWidths = rowBtns.map((btn) => Math.ceil(btn.getBoundingClientRect().width));
+    const totalAllWidth = rowWidths.reduce((acc, w, idx) => acc + w + (idx > 0 ? gap : 0), 0);
+
+    if (totalAllWidth <= availWidth) {
+      menuItems.forEach((item) => { item.hidden = true; });
+      state.moreFiltersOpen = false;
+      wrap.hidden = true;
+      menu.hidden = true;
+      menu.classList.remove('align-left');
+      moreBtn.classList.remove('is-active');
+      moreBtn.setAttribute('aria-expanded', 'false');
+      moreLabel.textContent = baseLabel;
+      return;
+    }
+
+    wrap.hidden = false;
+    menu.hidden = true;
+    moreLabel.textContent = baseLabel;
+    moreBtn.classList.remove('is-active');
+    const wBase = Math.ceil(moreBtn.getBoundingClientRect().width);
+
+    const activeMeta = NOTE_FILTERS.find((f) => f.id === state.noteFilter) || NOTE_FILTERS[0];
+    let wActive = wBase;
+    if (activeMeta.id !== 'all') {
+      moreLabel.textContent = `${baseLabel} · ${activeMeta[l]}`;
+      moreBtn.classList.add('is-active');
+      wActive = Math.ceil(moreBtn.getBoundingClientRect().width);
+    }
+
+    const countFit = (moreWidth) => {
+      let used = 0;
+      let fit = 0;
+      const reserve = moreWidth + gap;
+      for (let i = 0; i < rowBtns.length; i += 1) {
+        const step = (fit > 0 ? gap : 0) + rowWidths[i];
+        if (used + step + reserve <= availWidth - 1 || fit === 0) {
+          used += step;
+          fit += 1;
+        } else {
+          break;
+        }
+      }
+      return Math.min(fit, rowBtns.length - 1);
+    };
+
+    let fitCount = countFit(wBase);
+    const activeIdx = rowBtns.findIndex((btn) => btn.dataset.noteFilter === state.noteFilter);
+    const isActiveOverflowed = activeIdx >= fitCount;
+    if (isActiveOverflowed && wActive !== wBase) {
+      fitCount = countFit(wActive);
+    }
+
+    rowBtns.forEach((btn, idx) => {
+      btn.hidden = idx >= fitCount;
+    });
+    menuItems.forEach((item, idx) => {
+      item.hidden = idx < fitCount;
+    });
+
+    wrap.hidden = false;
+    moreLabel.textContent = isActiveOverflowed ? `${baseLabel} · ${activeMeta[l]}` : baseLabel;
+    moreBtn.classList.toggle('is-active', isActiveOverflowed);
+    moreBtn.setAttribute('aria-expanded', state.moreFiltersOpen ? 'true' : 'false');
+    menu.hidden = !state.moreFiltersOpen;
+    menu.classList.remove('align-left');
+
+    if (state.moreFiltersOpen) {
+      const barRect = bar.getBoundingClientRect();
+      const menuRect = menu.getBoundingClientRect();
+      if (menuRect.left < barRect.left - 1 || menuRect.left < 8) {
+        menu.classList.add('align-left');
+      }
+    }
+  }
+
   function renderPage() {
     const l = state.lang;
     const t = UI[l];
@@ -486,15 +602,61 @@
     const worksCount = String(1 + WORKS.length).padStart(2, '0');
     const filteredNotes = getFilteredNotes();
     const notesCount = String(filteredNotes.length).padStart(2, '0');
+    const totalNotes = filteredNotes.length;
+    const totalPages = Math.max(1, Math.ceil(totalNotes / NOTES_PAGE_SIZE));
+    if (state.notePage >= totalPages) state.notePage = totalPages - 1;
+    if (state.notePage < 0) state.notePage = 0;
+    const pageStart = state.notePage * NOTES_PAGE_SIZE;
+    const pagedNotes = filteredNotes.slice(pageStart, pageStart + NOTES_PAGE_SIZE);
+    const pageEnd = pageStart + pagedNotes.length;
+    const hasPrevPage = state.notePage > 0;
+    const hasNextPage = state.notePage + 1 < totalPages;
+    const pageReadout = l === 'zh'
+      ? `第 ${state.notePage + 1}/${totalPages} 页 · ${pageStart + 1}–${pageEnd}`
+      : `PAGE ${state.notePage + 1}/${totalPages} · ${pageStart + 1}–${pageEnd}`;
+    const pagerMarkup = state.notesLoaded && !state.notesError && totalPages > 1
+      ? `
+            <nav class="notes-pager" id="notes-pager" aria-label="${l === 'zh' ? '笔记分页' : 'Notes pagination'}">
+              <span class="notes-pager-info" id="notes-pager-info">${escapeHtml(pageReadout)}</span>
+              <div class="notes-pager-controls">
+                <button type="button" class="note-filter-btn note-page-btn" id="notes-page-prev"${hasPrevPage ? '' : ' disabled'}>${escapeHtml(t.prevPage)}</button>
+                <button type="button" class="note-filter-btn note-page-btn" id="notes-page-next"${hasNextPage ? '' : ' disabled'}>${escapeHtml(t.nextPage)}</button>
+              </div>
+            </nav>`
+      : '';
 
-    const filterMarkup = NOTE_FILTERS.map((f) => {
+    const filterItems = NOTE_FILTERS.map((f) => {
       const count = f.id === 'all'
         ? state.notes.length
         : state.notes.filter((n) => (n.tag || 'ai') === f.id).length;
-      const countStr = String(count).padStart(2, '0');
-      const isActive = state.noteFilter === f.id;
-      return `<button type="button" class="note-filter-btn${isActive ? ' is-active' : ''}" data-note-filter="${f.id}" aria-pressed="${isActive ? 'true' : 'false'}">${escapeHtml(f[l])} · ${countStr}</button>`;
-    }).join('');
+      return {
+        id: f.id,
+        label: f[l],
+        countStr: String(count).padStart(2, '0'),
+        isActive: state.noteFilter === f.id
+      };
+    });
+
+    const filterRowButtons = filterItems.map((item) => (
+      `<button type="button" class="note-filter-btn${item.isActive ? ' is-active' : ''}" data-note-filter="${item.id}" aria-pressed="${item.isActive ? 'true' : 'false'}">${escapeHtml(item.label)} · ${item.countStr}</button>`
+    )).join('');
+
+    const filterOverflowItems = filterItems.map((item) => (
+      `<button type="button" class="note-more-item${item.isActive ? ' is-active' : ''}" data-note-filter="${item.id}" data-overflow-for="${item.id}" role="menuitemradio" aria-checked="${item.isActive ? 'true' : 'false'}"><span>${escapeHtml(item.label)}</span><span>${item.countStr}</span></button>`
+    )).join('');
+
+    const filterMarkup = `
+      ${filterRowButtons}
+      <div class="notes-more-wrap" id="notes-more-wrap" hidden>
+        <button type="button" class="note-filter-btn note-more-btn" id="notes-more-btn" aria-haspopup="true" aria-expanded="${state.moreFiltersOpen ? 'true' : 'false'}" aria-controls="notes-more-menu">
+          <span id="notes-more-label">${escapeHtml(t.moreCategories)}</span>
+          <span class="more-caret" aria-hidden="true">${SVG_CARET_DOWN}</span>
+        </button>
+        <div class="notes-more-menu" id="notes-more-menu" role="menu"${state.moreFiltersOpen ? '' : ' hidden'}>
+          ${filterOverflowItems}
+        </div>
+      </div>
+    `;
 
     pageRoot.innerHTML = `
       <div class="workspace-grid">
@@ -589,8 +751,9 @@
             </div>
 
             <div class="focus-list notes-ledger" id="notes-list">
-              ${renderNotesMarkup(filteredNotes)}
+              ${renderNotesMarkup(pagedNotes)}
             </div>
+            ${pagerMarkup}
           </section>
 
           <footer class="colophon-footer morph-lock">
@@ -603,6 +766,7 @@
 
     document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
     bindPageEvents();
+    syncFilterOverflow();
     lockMorphHeights();
   }
 
@@ -701,9 +865,41 @@
     pageRoot.querySelectorAll('[data-note-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.noteFilter = btn.dataset.noteFilter || 'all';
+        state.notePage = 0;
+        state.moreFiltersOpen = false;
         renderPage();
       });
     });
+
+    const prevPageBtn = document.getElementById('notes-page-prev');
+    if (prevPageBtn) {
+      prevPageBtn.addEventListener('click', () => {
+        if (state.notePage > 0) {
+          state.notePage -= 1;
+          renderPage();
+        }
+      });
+    }
+
+    const nextPageBtn = document.getElementById('notes-page-next');
+    if (nextPageBtn) {
+      nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(getFilteredNotes().length / NOTES_PAGE_SIZE);
+        if (state.notePage + 1 < totalPages) {
+          state.notePage += 1;
+          renderPage();
+        }
+      });
+    }
+
+    const moreBtn = document.getElementById('notes-more-btn');
+    if (moreBtn) {
+      moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.moreFiltersOpen = !state.moreFiltersOpen;
+        syncFilterOverflow();
+      });
+    }
 
     pageRoot.querySelectorAll('[data-note-id]').forEach((btn) => {
       btn.addEventListener('click', () => openSheet(btn.dataset.noteId));
@@ -834,8 +1030,27 @@
     }, 1200);
   });
 
+  document.addEventListener('click', (e) => {
+    if (!state.moreFiltersOpen) return;
+    const wrap = document.getElementById('notes-more-wrap');
+    if (wrap && !wrap.contains(e.target)) {
+      state.moreFiltersOpen = false;
+      syncFilterOverflow();
+    }
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (!state.activeNoteId) return;
+    if (!state.activeNoteId) {
+      if (e.key === 'Escape' && state.moreFiltersOpen) {
+        const menu = document.getElementById('notes-more-menu');
+        const moreBtn = document.getElementById('notes-more-btn');
+        const wasInsideMenu = !!(menu && menu.contains(document.activeElement));
+        state.moreFiltersOpen = false;
+        syncFilterOverflow();
+        if (wasInsideMenu && moreBtn && moreBtn.focus) moreBtn.focus();
+      }
+      return;
+    }
     if (e.key === 'Escape') {
       closeSheet();
     } else if (e.key === 'ArrowLeft') {
@@ -891,16 +1106,21 @@
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
         resizeRaf = requestAnimationFrame(() => {
           resizeRaf = null;
+          syncFilterOverflow();
           lockMorphHeights();
         });
       } else {
+        syncFilterOverflow();
         lockMorphHeights();
       }
     });
   }
 
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(lockMorphHeights).catch(() => {});
+    document.fonts.ready.then(() => {
+      syncFilterOverflow();
+      lockMorphHeights();
+    }).catch(() => {});
   }
 
   applyTheme(state.theme);

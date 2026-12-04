@@ -869,14 +869,18 @@ html[data-theme="dark"] .paper-shell,
 
 /* Framed 1-Bit Notes Filter Chips & Directory Ledger */
 .notes-filter-bar {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
   margin-bottom: 12px;
 }
 
 .note-filter-btn {
   appearance: none;
+  flex-shrink: 0;
+  white-space: nowrap;
   background: var(--paper);
   color: var(--stone);
   border: 2px solid var(--line-strong);
@@ -888,6 +892,13 @@ html[data-theme="dark"] .paper-shell,
   line-height: 1.2;
   cursor: pointer;
   transition: color 90ms steps(2), border-color 90ms steps(2), background-color 90ms steps(2), transform 60ms steps(2), box-shadow 60ms steps(2);
+}
+
+.note-filter-btn[hidden],
+.notes-more-wrap[hidden],
+.notes-more-menu[hidden],
+.note-more-item[hidden] {
+  display: none !important;
 }
 
 .note-filter-btn:hover {
@@ -905,6 +916,81 @@ html[data-theme="dark"] .paper-shell,
 .note-filter-btn:active {
   transform: translate(2px, 2px);
   box-shadow: none;
+}
+
+.notes-more-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.note-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.more-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 90ms steps(2);
+}
+
+.note-more-btn[aria-expanded="true"] .more-caret {
+  transform: rotate(180deg);
+}
+
+.notes-more-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  min-width: 176px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  background: var(--paper);
+  border: 2px solid var(--line-strong);
+  box-shadow: 3px 3px 0 var(--shadow-px);
+}
+
+.notes-more-menu.align-left {
+  right: auto;
+  left: 0;
+}
+
+.note-more-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  white-space: nowrap;
+  text-align: left;
+  background: var(--paper);
+  color: var(--stone);
+  border: 1px solid transparent;
+  padding: 5px 8px;
+  font-family: var(--font-pixel);
+  font-synthesis: none;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 90ms steps(2), border-color 90ms steps(2), background-color 90ms steps(2);
+}
+
+.note-more-item:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--wash);
+}
+
+.note-more-item.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .notes-ledger {
@@ -984,6 +1070,41 @@ html[data-theme="dark"] .paper-shell,
   color: var(--stone);
   font-family: var(--font-pixel);
   font-synthesis: none;
+}
+
+.notes-pager {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-pixel);
+  font-synthesis: none;
+  font-size: 12px;
+}
+
+.notes-pager-info {
+  color: var(--stone);
+  white-space: nowrap;
+}
+
+.notes-pager-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.note-page-btn:disabled,
+.note-page-btn:disabled:hover,
+.note-page-btn:disabled:active {
+  opacity: 0.42;
+  color: var(--stone);
+  border-color: var(--line);
+  background: var(--paper);
+  box-shadow: none;
+  transform: none;
+  cursor: default;
 }
 
 /* Colophon Footer */

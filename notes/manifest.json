@@ -30,23 +30,113 @@
     }
   },
   {
-    "id": "ai-era-workbench",
-    "date": "2026.10",
-    "tag": "tools",
-    "file": "2026-10-ai-era-workbench.md",
+    "id": "game-ball-x-pit",
+    "date": "2026.11",
+    "tag": "games",
+    "file": "2026-11-game-ball-x-pit.md",
     "title": {
-      "en": "My AI-Era Workbench: Herdr, Orca, Suno & Toonflow",
-      "zh": "AI 时代的案头新玩具：Herdr、Orca、Suno 与 Toonflow"
+      "en": "BALL x PIT: Brick-Breaker Chaos Meets Swarm Survival",
+      "zh": "BALL x PIT：打砖块弹幕加上肉鸽合成的新坑"
     }
   },
   {
-    "id": "game-shelf-log",
+    "id": "game-balatro",
+    "date": "2026.11",
+    "tag": "games",
+    "file": "2026-11-game-balatro.md",
+    "title": {
+      "en": "Balatro: Turning Poker Math into a Compound-Interest Machine",
+      "zh": "小丑牌（Balatro）：把扑克算分拆成复利引擎的最近心头好"
+    }
+  },
+  {
+    "id": "cutting-tech-trailers",
+    "date": "2026.11",
+    "tag": "video",
+    "file": "2026-11-cutting-tech-trailers.md",
+    "title": {
+      "en": "Cutting Tech Trailers & Story Videos: Show the Moment, Not the Diff",
+      "zh": "程序员剪宣传片与叙事短片：镜头里只放玩家真正感知的那一秒"
+    }
+  },
+  {
+    "id": "toonflow-video-pipeline",
+    "date": "2026.10",
+    "tag": "video",
+    "file": "2026-10-toonflow-video-pipeline.md",
+    "title": {
+      "en": "Toonflow: Node-Canvas AI Video Pipelines & Fixing a WebView2 Beta Trap",
+      "zh": "Toonflow：无限画布 AI 漫剧流水线，以及一次 WebView2 安装器排障"
+    }
+  },
+  {
+    "id": "suno-trailer-soundtracks",
+    "date": "2026.10",
+    "tag": "audio",
+    "file": "2026-10-suno-trailer-soundtracks.md",
+    "title": {
+      "en": "Suno: Sketching Trailer Soundtracks & Community MVs from Lyrics and Tags",
+      "zh": "Suno：用结构化歌词与曲风标签搓出宣传片原声与整活 MV"
+    }
+  },
+  {
+    "id": "orca-worktree-ade",
+    "date": "2026.10",
+    "tag": "tools",
+    "file": "2026-10-orca-worktree-ade.md",
+    "title": {
+      "en": "Orca: Isolating Parallel Coding Agents with Git Worktrees",
+      "zh": "Orca：用独立 Git Worktree 跑并行编程代理的桌面工作台"
+    }
+  },
+  {
+    "id": "herdr-agent-runtime",
+    "date": "2026.10",
+    "tag": "tools",
+    "file": "2026-10-herdr-agent-runtime.md",
+    "title": {
+      "en": "Herdr: A Persistent Terminal Runtime & Multiplexer for Coding Agents",
+      "zh": "Herdr：给多路编程 Agent 准备的持久化终端运行时"
+    }
+  },
+  {
+    "id": "elevenlabs-voice-and-sfx",
+    "date": "2026.10",
+    "tag": "audio",
+    "file": "2026-10-elevenlabs-voice-and-sfx.md",
+    "title": {
+      "en": "ElevenLabs: Multilingual Voice Direction, Audio Tags & Quick Foley SFX",
+      "zh": "ElevenLabs：多语种配音导演、行内语气标签与顺手补齐音效"
+    }
+  },
+  {
+    "id": "doubao-tts-chinese-prosody",
+    "date": "2026.10",
+    "tag": "audio",
+    "file": "2026-10-doubao-tts-chinese-prosody.md",
+    "title": {
+      "en": "Doubao TTS: Natural Chinese Prosody, Context Emotion & Streaming Narration",
+      "zh": "豆包 TTS：中文语境里的自然气口、情绪演绎与流式配音"
+    }
+  },
+  {
+    "id": "game-slay-the-spire-2",
     "date": "2026.09",
     "tag": "games",
-    "file": "2026-09-game-shelf-log.md",
+    "file": "2026-09-game-slay-the-spire-2.md",
     "title": {
-      "en": "What I Play Between Builds: 12 Favorites Across Roguelites, Shooters & Idle Corners",
-      "zh": "不写代码时玩什么：从旷野之息、CS2 到小丑牌与 BALL x PIT"
+      "en": "Slay the Spire 2: Returning to the Spire with Fresh Steel",
+      "zh": "杀戮尖塔 2：换引擎归来、还能联机爬塔的经典续作"
+    }
+  },
+  {
+    "id": "game-task-bar-hero",
+    "date": "2026.08",
+    "tag": "games",
+    "file": "2026-08-game-tbh-task-bar-hero.md",
+    "title": {
+      "en": "TBH (Task Bar Hero): Loot Farming at the Bottom Edge of Your Screen",
+      "zh": "TBH（Task Bar Hero）：蹲在桌面任务栏底部的摸鱼刷宝 RPG"
     }
   },
   {
@@ -60,6 +150,36 @@
     }
   },
   {
+    "id": "game-delta-force",
+    "date": "2026.07",
+    "tag": "games",
+    "file": "2026-07-game-delta-force.md",
+    "title": {
+      "en": "Delta Force: Dual Rhythm Between Extraction Tension and Warfare",
+      "zh": "三角洲行动：摸金撤离的心跳感加上全面战场的大场面"
+    }
+  },
+  {
+    "id": "game-last-war",
+    "date": "2026.06",
+    "tag": "games",
+    "file": "2026-06-game-last-war.md",
+    "title": {
+      "en": "Last War: The Strange Pull of Alliance Logistics and Number Go Up",
+      "zh": "Last War：前期避坑躲数字、后期全靠联盟调度上头的奇特节奏"
+    }
+  },
+  {
+    "id": "game-roco-kingdom-s1",
+    "date": "2026.04",
+    "tag": "games",
+    "file": "2026-04-game-roco-kingdom-world-s1.md",
+    "title": {
+      "en": "Roco Kingdom: World (Season 1): Nostalgia Rebuilt as Open-World Tactics",
+      "zh": "洛克王国：世界（第一赛季）：童年宠物回合制搬进大世界"
+    }
+  },
+  {
     "id": "cpp-with-ai-agents",
     "date": "2026.02",
     "tag": "cpp",
@@ -67,6 +187,16 @@
     "title": {
       "en": "Writing Modern C++ with AI Agents: Types & Sanitizers as Guardrails",
       "zh": "用 AI 代理写 Modern C++：把类型系统与 Sanitizer 当成护栏"
+    }
+  },
+  {
+    "id": "game-brotato",
+    "date": "2025.12",
+    "tag": "games",
+    "file": "2025-12-game-brotato.md",
+    "title": {
+      "en": "Brotato: Twenty Waves of Pure Math and Greed",
+      "zh": "土豆兄弟（Brotato）：二十波里算尽性价比的纯正爽游"
     }
   },
   {
@@ -110,6 +240,16 @@
     }
   },
   {
+    "id": "game-csgo-cs2",
+    "date": "2025.07",
+    "tag": "games",
+    "file": "2025-07-game-csgo-cs2.md",
+    "title": {
+      "en": "CS:GO / CS2: Counter-Strafing, Utility Lineups, and Forever-Young Angles",
+      "zh": "CS:GO / CS2：十几年了还是离不开的那几颗道具和急停"
+    }
+  },
+  {
     "id": "cpp-standards-98-to-23",
     "date": "2025.06",
     "tag": "cpp",
@@ -147,6 +287,36 @@
     "title": {
       "en": "Starting C++ the Modern Way: Skip the 1985 C Detour",
       "zh": "零基础与转语言入门 C++：别先去背 1985 年的 C 习惯"
+    }
+  },
+  {
+    "id": "game-cod-mw2-2022",
+    "date": "2024.11",
+    "tag": "games",
+    "file": "2024-11-game-cod-mw2-2022.md",
+    "title": {
+      "en": "Call of Duty: Modern Warfare II (2022): Punchy Gunfeel and Late-Night Arena Chaos",
+      "zh": "COD 现代战争 2（2022）：枪械打击感与爽快交火节奏"
+    }
+  },
+  {
+    "id": "game-hades",
+    "date": "2024.06",
+    "tag": "games",
+    "file": "2024-06-game-hades.md",
+    "title": {
+      "en": "Hades: The Action Roguelite I Cleared Long Ago and Still Admire",
+      "zh": "哈迪斯 1（Hades）：早就通关却一直记在心里的动作肉鸽标杆"
+    }
+  },
+  {
+    "id": "game-zelda-botw",
+    "date": "2024.02",
+    "tag": "games",
+    "file": "2024-02-game-zelda-botw.md",
+    "title": {
+      "en": "The Legend of Zelda: Breath of the Wild: Freedom Painted in Physics and Quiet Wind",
+      "zh": "塞尔达传说：旷野之息：很久以前通关却再难复制的海拉鲁呼吸感"
     }
   }
 ]

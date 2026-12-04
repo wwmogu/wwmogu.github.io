@@ -31,7 +31,7 @@ title: Example Note
 Write standard Markdown here (`##` headings, lists, blockquotes, fenced code blocks, links).
 ```
 
-To provide separate English and Chinese versions in the same file, add an optional `title_zh` (and optional `tag`: `ai`, `tools`, `eda`, `cpp`, or `games`) in frontmatter and split the body with a standalone `---zh---` line:
+To provide separate English and Chinese versions in the same file, add an optional `title_zh` (and optional `tag`: `ai`, `tools`, `video`, `audio`, `eda`, `cpp`, or `games`) in frontmatter and split the body with a standalone `---zh---` line:
 
 ```markdown
 ---
