@@ -20,8 +20,6 @@
   };
 
   const PROFILE = {
-    kaomojiDefault: '⸌ဗိူ⸍',
-    kaomojiAwake: '⸊ဗိူ⸉',
     bio: {
       en: 'Ex-Cadence (VLAB Works) software engineer, UofA BCompSc. Now an unpaid retiree, making AI slop for fun.',
       zh: '前 Cadence（VLAB Works）软件工程师，UofA BCompSc。现在躺平在家整点 AI Slop。'
@@ -72,11 +70,11 @@
 
   const UI = {
     en: {
-      workTitle: '01 / AI SLOPS',
+      workTitle: 'AI SLOPS',
       workMeta: 'On the record',
       ai100Desc: 'Human to Ironman — The human decides. The suit builds. On the record.',
       openSlot: 'Open ↗',
-      notesTitle: '02 / NOTES',
+      notesTitle: 'NOTES',
       notesEmpty: 'No notes yet.',
       notesError: 'Could not load notes/manifest.json.',
       loadingNote: 'Loading note…',
@@ -85,14 +83,16 @@
       colophonRight: 'Jialidun Lab · wwmogu.com',
       copied: 'Copied',
       noPrev: '← First',
-      noNext: 'Last →'
+      noNext: 'Last →',
+      toDark: 'Switch to dark mode',
+      toLight: 'Switch to light mode'
     },
     zh: {
-      workTitle: '01 / AI SLOPS',
+      workTitle: 'AI SLOPS',
       workMeta: '2025 — 2026',
       ai100Desc: 'Human to Ironman —— 人做决断，战甲施工，全程留档。',
       openSlot: '打开 ↗',
-      notesTitle: '02 / 笔记',
+      notesTitle: '笔记',
       notesEmpty: '暂无笔记。',
       notesError: '未能加载 notes/manifest.json。',
       loadingNote: '正在读取…',
@@ -101,12 +101,61 @@
       colophonRight: 'Jialidun Lab · wwmogu.com',
       copied: '已复制链接',
       noPrev: '← 已是首篇',
-      noNext: '已是最末 →'
+      noNext: '已是最末 →',
+      toDark: '切换深色模式',
+      toLight: '切换浅色模式'
     }
   };
 
+  // Crisp 1-Bit Pixel SVGs (crispEdges)
+  const SVG_MASCOT_IDLE =
+    '<svg width="22" height="16" viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M3 1h5v1H3zM2 2h1v1H2zM8 2h1v1H8zM2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM8 3h1v1H8zM2 4h1v1H2zM5 4h1v1H5zM8 4h1v1H8zM1 5h1v1H1zM3 5h5v1H3zM9 5h1v1H9zM0 6h1v1H0zM10 6h1v1h-1z"/>' +
+    '</svg>';
+
+  const SVG_MASCOT_AWAKE =
+    '<svg width="22" height="16" viewBox="0 0 11 8" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M0 0h1v1H0zM10 0h1v1h-1zM1 1h1v1H1zM3 1h5v1H3zM9 1h1v1H9zM2 2h1v1H2zM8 2h1v1H8zM2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM8 3h1v1H8zM2 4h1v1H2zM5 4h1v1H5zM8 4h1v1H8zM3 5h5v1H3z"/>' +
+    '</svg>';
+
+  const SVG_MOON =
+    '<svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M3 0h4v1H3zM2 1h4v1H2zM1 2h3v1H1zM1 3h2v3H1zM1 6h3v1H1zM7 6h1v1H7zM2 7h6v1H2zM3 8h4v1H3z"/>' +
+    '</svg>';
+
+  const SVG_SUN =
+    '<svg width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M4 0h1v1H4zM1 1h1v1H1zM7 1h1v1H7zM3 2h3v1H3zM2 3h5v1H2zM0 4h1v1H0zM2 4h5v1H2zM8 4h1v1H8zM2 5h5v1H2zM3 6h3v1H3zM1 7h1v1H1zM7 7h1v1H7zM4 8h1v1H4z"/>' +
+    '</svg>';
+
+  // BurnDot kClose7 7x7 pixel cross
+  const SVG_CLOSE_7 =
+    '<svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<path fill="currentColor" d="M0 0h1v1H0zM6 0h1v1H6zM1 1h1v1H1zM5 1h1v1H5zM2 2h1v1H2zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2zM4 4h1v1H4zM1 5h1v1H1zM5 5h1v1H5zM0 6h1v1H0zM6 6h1v1H6z"/>' +
+    '</svg>';
+
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem('wwmogu-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (e) {
+      /* ignore unavailable storage */
+    }
+    return null;
+  }
+
+  function resolveInitialTheme() {
+    const saved = getSavedTheme();
+    if (saved) return saved;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  }
+
   const state = {
     lang: 'en',
+    theme: resolveInitialTheme(),
     aliasPinned: false,
     selectedSlot: 8,
     notes: [],
@@ -127,6 +176,24 @@
   const sheetFooter = document.getElementById('sheet-footer');
   const sheetPrevBtn = document.getElementById('sheet-prev-btn');
   const sheetNextBtn = document.getElementById('sheet-next-btn');
+
+  function applyTheme(theme) {
+    state.theme = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = state.theme;
+    if (document.body) {
+      document.body.dataset.theme = state.theme;
+    }
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) {
+      meta.setAttribute('content', state.theme === 'dark' ? '#121316' : '#FCFCFB');
+    }
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.innerHTML = state.theme === 'dark' ? SVG_SUN : SVG_MOON;
+      btn.setAttribute('aria-label', state.theme === 'dark' ? UI[state.lang].toLight : UI[state.lang].toDark);
+      btn.title = state.theme === 'dark' ? UI[state.lang].toLight : UI[state.lang].toDark;
+    }
+  }
 
   function escapeHtml(str) {
     return str
@@ -358,7 +425,7 @@
 
     const worksMarkup = WORKS.map((w) => {
       const secondaryHtml = w.secondary
-        ? `<a class="work-secondary-pill" href="${w.secondary.url}" target="_blank" rel="noopener">${escapeHtml(w.secondary[l])}</a>`
+        ? `<a class="work-secondary-pill px-chip" href="${w.secondary.url}" target="_blank" rel="noopener">${escapeHtml(w.secondary[l])}</a>`
         : '';
       return `
         <div class="work-row focus-item">
@@ -377,7 +444,9 @@
     const enActive = l === 'en' ? 'is-current' : '';
     const zhActive = l === 'zh' ? 'is-current' : '';
     const identityCls = state.aliasPinned ? 'identity-reveal is-pinned' : 'identity-reveal';
-    const kaomojiGlyph = state.aliasPinned ? PROFILE.kaomojiAwake : PROFILE.kaomojiDefault;
+    const mascotSvg = state.aliasPinned ? SVG_MASCOT_AWAKE : SVG_MASCOT_IDLE;
+    const themeIcon = state.theme === 'dark' ? SVG_SUN : SVG_MOON;
+    const themeLabel = state.theme === 'dark' ? t.toLight : t.toDark;
     const notesCount = String(state.notes.length).padStart(2, '0');
 
     pageRoot.innerHTML = `
@@ -388,7 +457,7 @@
               <span class="name-label">
                 <span>Wang Dong</span><span class="name-sep">/</span><span>王东</span>
               </span>
-              <span class="kaomoji-inline" id="kaomoji-glyph">${kaomojiGlyph}</span>
+              <span class="mascot-slot" id="mascot-slot">${mascotSvg}</span>
             </button>
           </h1>
           <div class="alias-drawer" id="alias-drawer">
@@ -399,9 +468,12 @@
             </div>
           </div>
         </div>
-        <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch language">
-          <span class="${enActive}">EN</span><span>/</span><span class="${zhActive}">中文</span>
-        </button>
+        <div class="header-controls">
+          <button type="button" class="theme-toggle px-chip" id="theme-toggle" aria-label="${escapeHtml(themeLabel)}" title="${escapeHtml(themeLabel)}">${themeIcon}</button>
+          <button type="button" class="lang-switch px-chip" id="lang-switch" aria-label="Switch language">
+            <span class="${enActive}">EN</span><span>/</span><span class="${zhActive}">中文</span>
+          </button>
+        </div>
       </header>
 
       <p class="bio-copy">${escapeHtml(PROFILE.bio[l])}</p>
@@ -420,22 +492,24 @@
         </div>
 
         <div class="focus-list">
-          <div class="specimen-card focus-item">
-            <div class="specimen-top">
-              <a class="specimen-title" href="https://ainative100.pages.dev/" target="_blank" rel="noopener">AI Native 100 ↗</a>
-              <span class="specimen-counter">10 / 100</span>
-            </div>
-            <p class="specimen-desc">${escapeHtml(t.ai100Desc)}</p>
-            <div class="vernier-bars" id="ai100-bars" role="group" aria-label="AI Native 100 progress bar scale">
-              ${barsMarkup}
-            </div>
-            <div class="slot-bar">
-              <span class="slot-readout" id="slot-readout">${escapeHtml(formatSlotText(state.selectedSlot))}</span>
-              <span class="slot-controls">
-                <button type="button" class="slot-step-btn" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
-                <button type="button" class="slot-step-btn" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
-                <a class="slot-open-link" id="slot-open-link" href="${getSlotUrl(state.selectedSlot)}" target="_blank" rel="noopener">${escapeHtml(t.openSlot)}</a>
-              </span>
+          <div class="specimen-wrap focus-item">
+            <div class="specimen-card">
+              <div class="specimen-top">
+                <a class="specimen-title" href="https://ainative100.pages.dev/" target="_blank" rel="noopener">AI Native 100 ↗</a>
+                <span class="specimen-counter">10 / 100</span>
+              </div>
+              <p class="specimen-desc">${escapeHtml(t.ai100Desc)}</p>
+              <div class="vernier-bars" id="ai100-bars" role="group" aria-label="AI Native 100 progress bar scale">
+                ${barsMarkup}
+              </div>
+              <div class="slot-bar">
+                <span class="slot-readout" id="slot-readout">${escapeHtml(formatSlotText(state.selectedSlot))}</span>
+                <span class="slot-controls">
+                  <button type="button" class="slot-step-btn px-chip" id="slot-prev-btn" aria-label="Previous confirmed slot">‹</button>
+                  <button type="button" class="slot-step-btn px-chip" id="slot-next-btn" aria-label="Next confirmed slot">›</button>
+                  <a class="slot-open-link" id="slot-open-link" href="${getSlotUrl(state.selectedSlot)}" target="_blank" rel="noopener">${escapeHtml(t.openSlot)}</a>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -476,6 +550,19 @@
   }
 
   function bindPageEvents() {
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const nextTheme = state.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('wwmogu-theme', nextTheme);
+        } catch (e) {
+          /* ignore unavailable storage */
+        }
+        applyTheme(nextTheme);
+      });
+    }
+
     const langBtn = document.getElementById('lang-switch');
     if (langBtn) {
       langBtn.addEventListener('click', () => {
@@ -487,26 +574,26 @@
 
     const identityReveal = document.getElementById('identity-reveal');
     const nameTrigger = document.getElementById('name-trigger');
-    const kaomojiGlyph = document.getElementById('kaomoji-glyph');
+    const mascotSlot = document.getElementById('mascot-slot');
 
-    if (identityReveal && nameTrigger && kaomojiGlyph) {
-      const setAwakeGlyph = () => {
-        kaomojiGlyph.textContent = PROFILE.kaomojiAwake;
+    if (identityReveal && nameTrigger && mascotSlot) {
+      const setAwakeMascot = () => {
+        mascotSlot.innerHTML = SVG_MASCOT_AWAKE;
       };
-      const syncGlyph = () => {
-        kaomojiGlyph.textContent = state.aliasPinned ? PROFILE.kaomojiAwake : PROFILE.kaomojiDefault;
+      const syncMascot = () => {
+        mascotSlot.innerHTML = state.aliasPinned ? SVG_MASCOT_AWAKE : SVG_MASCOT_IDLE;
       };
 
-      identityReveal.addEventListener('mouseenter', setAwakeGlyph);
-      identityReveal.addEventListener('focusin', setAwakeGlyph);
-      identityReveal.addEventListener('mouseleave', syncGlyph);
-      identityReveal.addEventListener('focusout', syncGlyph);
+      identityReveal.addEventListener('mouseenter', setAwakeMascot);
+      identityReveal.addEventListener('focusin', setAwakeMascot);
+      identityReveal.addEventListener('mouseleave', syncMascot);
+      identityReveal.addEventListener('focusout', syncMascot);
 
       nameTrigger.addEventListener('click', () => {
         state.aliasPinned = !state.aliasPinned;
         identityReveal.classList.toggle('is-pinned', state.aliasPinned);
         nameTrigger.setAttribute('aria-expanded', state.aliasPinned ? 'true' : 'false');
-        syncGlyph();
+        syncMascot();
       });
     }
 
@@ -641,7 +728,11 @@
     if (target) openSheet(target.id);
   }
 
-  sheetCloseBtn.addEventListener('click', closeSheet);
+  if (sheetCloseBtn) {
+    sheetCloseBtn.innerHTML = `<span>ESC</span>${SVG_CLOSE_7}`;
+    sheetCloseBtn.addEventListener('click', closeSheet);
+  }
+
   sheetBackdrop.addEventListener('click', (e) => {
     if (e.target === sheetBackdrop) closeSheet();
   });
@@ -672,6 +763,18 @@
     }
   });
 
+  if (window.matchMedia) {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemChange = (e) => {
+      if (!getSavedTheme()) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    };
+    if (media.addEventListener) {
+      media.addEventListener('change', handleSystemChange);
+    }
+  }
+
   async function loadManifest() {
     try {
       const resp = await fetch('notes/manifest.json');
@@ -697,6 +800,7 @@
     }
   }
 
+  applyTheme(state.theme);
   renderPage();
   loadManifest();
 })();

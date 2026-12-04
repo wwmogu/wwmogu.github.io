@@ -1,6 +1,6 @@
 # wwmogu.github.io
 
-Minimal single-page personal site (`#FCFCFB` / `#111111` / `#737373`) with inline Markdown notes.
+Minimal 1-bit pixel single-page personal site (`#FCFCFB` / `#111111` / `#737373` light & `#121316` / `#F2F2EE` / `#8E9096` dark) with inline Markdown notes.
 
 ## Local Preview
 
@@ -46,6 +46,16 @@ English body...
 
 中文正文...
 ```
+
+## Rebuilding the Pixel Webfont
+
+`fonts/wwmogu-pixel.woff2` is compiled from BurnDot's MIT `kMedium` (`5×9`) pixel glyphs plus `11×10` pixel glyphs for `王东` and `中文`. To regenerate it:
+
+```bash
+python3 scripts/build_pixel_font.py
+```
+
+(Requires `fonttools` and `brotli`.)
 
 ## Connecting `wwmogu.com`
 
