@@ -25,14 +25,5 @@
       "en": "Weeks Inside S2Arm's Android Vulkan Pipeline",
       "zh": "给 S2Arm 补安卓 Vulkan 管线的那几周"
     }
-  },
-  {
-    "id": "retiring-terminal",
-    "date": "2026.11",
-    "file": "2026-11-retiring-the-terminal.md",
-    "title": {
-      "en": "Retiring the 2023 Terminal",
-      "zh": "擦掉三年前的命令行，换一张白纸"
-    }
   }
 ]
