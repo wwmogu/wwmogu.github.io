@@ -194,6 +194,7 @@
 
   const pageRoot = document.getElementById('page-root');
   const sheetBackdrop = document.getElementById('sheet-backdrop');
+  const sheetBody = document.querySelector('#sheet-card .sheet-body') || document.querySelector('.sheet-body');
   const sheetDate = document.getElementById('sheet-date');
   const sheetPermalinkBtn = document.getElementById('sheet-permalink-btn');
   const sheetCloseBtn = document.getElementById('sheet-close-btn');
@@ -202,6 +203,15 @@
   const sheetFooter = document.getElementById('sheet-footer');
   const sheetPrevBtn = document.getElementById('sheet-prev-btn');
   const sheetNextBtn = document.getElementById('sheet-next-btn');
+
+  function resetSheetScroll() {
+    if (sheetBody) sheetBody.scrollTop = 0;
+  }
+
+  function getSheetNotes() {
+    const filtered = getFilteredNotes();
+    return filtered.some((n) => n.id === state.activeNoteId) ? filtered : state.notes;
+  }
 
   function applyTheme(theme) {
     state.theme = theme === 'dark' ? 'dark' : 'light';
@@ -877,6 +887,10 @@
         if (state.notePage > 0) {
           state.notePage -= 1;
           renderPage();
+          const notesHead = document.getElementById('notes-heading');
+          if (notesHead && notesHead.getBoundingClientRect().top < 0) {
+            notesHead.scrollIntoView({ block: 'start' });
+          }
         }
       });
     }
@@ -888,6 +902,10 @@
         if (state.notePage + 1 < totalPages) {
           state.notePage += 1;
           renderPage();
+          const notesHead = document.getElementById('notes-heading');
+          if (notesHead && notesHead.getBoundingClientRect().top < 0) {
+            notesHead.scrollIntoView({ block: 'start' });
+          }
         }
       });
     }
@@ -920,7 +938,7 @@
     return parsed;
   }
 
-  async function renderSheet() {
+  async function renderSheet(resetScroll) {
     if (!state.activeNoteId) {
       sheetBackdrop.classList.remove('is-open');
       sheetBackdrop.setAttribute('aria-hidden', 'true');
@@ -928,8 +946,9 @@
       return;
     }
 
-    const idx = state.notes.findIndex((n) => n.id === state.activeNoteId);
-    const note = state.notes[idx];
+    const sheetNotes = getSheetNotes();
+    const idx = sheetNotes.findIndex((n) => n.id === state.activeNoteId);
+    const note = sheetNotes[idx];
     if (!note) return;
 
     const l = state.lang;
@@ -945,12 +964,12 @@
     sheetPermalinkBtn.dataset.hash = `#note/${note.id}`;
     sheetTitle.textContent = getTitle(note);
 
-    if (state.notes.length <= 1) {
+    if (sheetNotes.length <= 1) {
       sheetFooter.setAttribute('hidden', '');
     } else {
       sheetFooter.removeAttribute('hidden');
-      const prevNote = idx > 0 ? state.notes[idx - 1] : null;
-      const nextNote = idx < state.notes.length - 1 ? state.notes[idx + 1] : null;
+      const prevNote = idx > 0 ? sheetNotes[idx - 1] : null;
+      const nextNote = idx < sheetNotes.length - 1 ? sheetNotes[idx + 1] : null;
 
       sheetPrevBtn.disabled = !prevNote;
       sheetPrevBtn.textContent = prevNote ? `← ${getTitle(prevNote)}` : t.noPrev;
@@ -964,15 +983,18 @@
     if (noteCache.has(note.file)) {
       const cached = noteCache.get(note.file);
       sheetProse.innerHTML = l === 'zh' ? cached.zhHtml : cached.enHtml;
+      if (resetScroll) resetSheetScroll();
       return;
     }
 
     sheetProse.innerHTML = `<p class="sheet-status-note">${escapeHtml(t.loadingNote)}</p>`;
+    if (resetScroll) resetSheetScroll();
     try {
       const parsed = await ensureNoteLoaded(note);
       if (state.activeNoteId === note.id) {
         const curLang = state.lang;
         sheetProse.innerHTML = curLang === 'zh' ? parsed.zhHtml : parsed.enHtml;
+        if (resetScroll) resetSheetScroll();
       }
     } catch (err) {
       if (state.activeNoteId === note.id) {
@@ -988,7 +1010,7 @@
     } catch (e) {
       /* ignore restricted history contexts */
     }
-    renderSheet();
+    renderSheet(true);
   }
 
   function closeSheet() {
@@ -1003,8 +1025,9 @@
 
   function stepSheet(delta) {
     if (!state.activeNoteId) return;
-    const idx = state.notes.findIndex((n) => n.id === state.activeNoteId);
-    const target = state.notes[idx + delta];
+    const sheetNotes = getSheetNotes();
+    const idx = sheetNotes.findIndex((n) => n.id === state.activeNoteId);
+    const target = sheetNotes[idx + delta];
     if (target) openSheet(target.id);
   }
 
@@ -1094,7 +1117,7 @@
       const slug = window.location.hash.slice(6);
       if (state.notes.some((n) => n.id === slug)) {
         state.activeNoteId = slug;
-        renderSheet();
+        renderSheet(true);
       }
     }
   }

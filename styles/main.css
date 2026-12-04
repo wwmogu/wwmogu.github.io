@@ -577,12 +577,14 @@ html[data-theme="dark"] .paper-shell,
   line-height: 1.45;
   letter-spacing: 0.02em;
   color: var(--ink);
-  border-bottom: 2px solid transparent;
-  transition: border-color 120ms steps(2);
 }
 
-.specimen-title:hover {
-  border-color: var(--ink);
+.specimen-wrap:hover .specimen-title,
+.specimen-title:hover,
+.specimen-title:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
 }
 
 .specimen-counter {
