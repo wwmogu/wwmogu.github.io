@@ -28,8 +28,8 @@ I treated agent collaboration strictly as **"human scouts & verifies, agents dra
 
 Engineering proof explains *why* a texture doesn't flip upside down; video shows *why anyone cares*:
 
-- **Promo trailers**: *Moving Day* (*《搬家》*, rendered in Blender on RTX 4090), the [v0.3.0 trailer](https://x.com/0xDo0wee/status/2120546302702555622) highlighting four-finger touch layout dragging, and the [v0.6.0 trailer *Save This Moment*](https://x.com/happyjoejiang/status/2123741296502227336).
-- **Community shorts & onboarding**: The Suno MV [*Play It Anywhere*](https://x.com/happyjoejiang/status/2119309227844108723), [blind-test & meme edits](https://x.com/happyjoejiang/status/2119993371725074700), quick-start setup tutorials, and an Android trailer already locked and waiting on the team's official launch announcement.
+- **Promo trailers**: *Moving Day* (*《搬家》*, rendered in Blender on RTX 4090), the [v0.3.0 trailer](https://x.com/0xDo0wee/status/2120546302702555622) highlighting four-finger touch layout dragging, the [v0.6.0 trailer *Save This Moment*](https://x.com/happyjoejiang/status/2123741296502227336), and the [v0.7.0 Android Beta launch trailer](https://x.com/happyjoejiang/status/2129120934305173852) (*安卓 现已开放*).
+- **Community shorts & onboarding**: The Suno MV [*Play It Anywhere*](https://x.com/happyjoejiang/status/2119309227844108723), [blind-test & meme edits](https://x.com/happyjoejiang/status/2119993371725074700), and quick-start setup tutorials.
 
 ---zh---
 
@@ -55,5 +55,5 @@ Engineering proof explains *why* a texture doesn't flip upside down; video shows
 
 写技术日志时我们要严谨交代「六组逐像素读回成立，但仅覆盖测试夹具」；到给玩家做宣传片时，镜头里只放一句话——四指按住屏幕把按键拖到舒服的位置，下次打开它还在那里：
 
-- **版本宣传片**：4090 渲染的 Blender 短片《搬家》、聚焦四指编辑按键与社区补丁的 [v0.3.0 宣传片](https://x.com/0xDo0wee/status/2120546302702555622)，以及围绕统一游戏库体验制作的 [v0.6.0《存下这一刻》](https://x.com/happyjoejiang/status/2123741296502227336)。
-- **MV、整活与教程**：Suno 原创 MV [《换个地方玩》](https://x.com/happyjoejiang/status/2119309227844108723)、[整活及盲测短片](https://x.com/happyjoejiang/status/2119993371725074700)、数支快速上手教程，以及已经定稿、待团队官宣后再发布的安卓宣传片。
+- **版本宣传片**：4090 渲染的 Blender 短片《搬家》、聚焦四指编辑按键与社区补丁的 [v0.3.0 宣传片](https://x.com/0xDo0wee/status/2120546302702555622)、围绕统一游戏库体验制作的 [v0.6.0《存下这一刻》](https://x.com/happyjoejiang/status/2123741296502227336)，以及随通用安卓方案正式上线的 [v0.7.0 安卓 Beta 官宣宣传片](https://x.com/happyjoejiang/status/2129120934305173852)（《安卓 现已开放》）。
+- **MV、整活与教程**：Suno 原创 MV [《换个地方玩》](https://x.com/happyjoejiang/status/2119309227844108723)、[整活及盲测短片](https://x.com/happyjoejiang/status/2119993371725074700)，以及数支快速上手教程。

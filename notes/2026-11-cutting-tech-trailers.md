@@ -14,8 +14,8 @@ For `v0.3.0`, there were plenty of low-level fixes in the changelog. On screen, 
 
 The same lesson carried through:
 
-- **Narrative metaphor over dry changelogs**: *Moving Day* (*《搬家》*, rendered in Blender on an RTX 4090) framed "bringing your library with you" visually before cutting to clean gameplay; the [v0.6.0 trailer *Save This Moment*](https://x.com/happyjoejiang/status/2123741296502227336) led with the unified library feeling rather than UI widget names.
-- **Community rhythm**: Mixing earnest launch cuts with [blind-test & meme shorts](https://x.com/happyjoejiang/status/2119993371725074700), original vocal MVs like [*Play It Anywhere*](https://x.com/happyjoejiang/status/2119309227844108723), and no-fluff quick-start clips meets players where they actually scroll—with the Android launch trailer already edited and waiting for official announcement.
+- **Narrative metaphor over dry changelogs**: *Moving Day* (*《搬家》*, rendered in Blender on an RTX 4090) framed "bringing your library with you" visually before cutting to clean gameplay; the [v0.6.0 trailer *Save This Moment*](https://x.com/happyjoejiang/status/2123741296502227336) led with the unified library feeling rather than UI widget names; and the [v0.7.0 Android Beta launch trailer](https://x.com/happyjoejiang/status/2129120934305173852) introduced the universal one-app Android workflow in 41 crisp seconds.
+- **Community rhythm**: Mixing earnest launch cuts with [blind-test & meme shorts](https://x.com/happyjoejiang/status/2119993371725074700), original vocal MVs like [*Play It Anywhere*](https://x.com/happyjoejiang/status/2119309227844108723), and no-fluff quick-start clips meets players where they actually scroll.
 
 ## 2. Audio-First Story Video Workflows (`image-story-video-wizard`)
 
@@ -35,8 +35,8 @@ Outside promo trailers, iterating on `#002 Story Video Workbench` and [`image-st
 
 这套「只剪观众真正在意的感受」也贯穿在后续几类视频里：
 
-- **用短片叙事替代 Dry Changelog**：借 RTX 4090 用 Blender 渲染了短片《搬家》表达「把自己的游戏库带在身边」的意象；在 [v0.6.0《存下这一刻》](https://x.com/happyjoejiang/status/2123741296502227336) 里把焦点放在统一游戏库切换的顺滑瞬间，而不是一条条念功能菜单。
-- **严肃发版与整活双线并行**：既有正经的快速上手实操教程，也有 [盲测与社区整活短片](https://x.com/happyjoejiang/status/2119993371725074700)、原创 MV [《换个地方玩》](https://x.com/happyjoejiang/status/2119309227844108723)，以及已经定稿、只等团队官宣节点再正式发出的安卓宣传片。
+- **用短片叙事替代 Dry Changelog**：借 RTX 4090 用 Blender 渲染了短片《搬家》表达「把自己的游戏库带在身边」的意象；在 [v0.6.0《存下这一刻》](https://x.com/happyjoejiang/status/2123741296502227336) 里把焦点放在统一游戏库切换的顺滑瞬间，而不是一条条念功能菜单；再到 [v0.7.0 安卓 Beta 宣传片](https://x.com/happyjoejiang/status/2129120934305173852)，用 41 秒把「只装一次通用 App、换个地方玩」讲得干净利落。
+- **严肃发版与整活双线并行**：既有正经的快速上手实操教程，也有 [盲测与社区整活短片](https://x.com/happyjoejiang/status/2119993371725074700) 和原创 MV [《换个地方玩》](https://x.com/happyjoejiang/status/2119309227844108723)。
 
 ## 2. 「声音先行」的 AI 故事短片门禁（`image-story-video-wizard`）
 
